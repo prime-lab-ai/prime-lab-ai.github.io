@@ -1,0 +1,18 @@
+{
+  "projects": [
+    {
+      "title": "ANIMATE",
+      "description": "How can changes in livestock behaviour help us identify signs of ill health? ANIMATE brings machine learning and veterinary science together to study animal behaviour and diseases that can spread between animals and people."
+    },
+    {
+      "title": "BIOVISTA",
+      "description": "BIOVISTA investigates how computer vision can help researchers monitor biodiversity. We are interested in recognising species that differ only in subtle visual details and learning from the few examples available for rare species."
+    }
+  ],
+  "contact": {
+    "title": "Research collaborations",
+    "text": "For enquiries about a shared research question or dataset, contact ",
+    "name": "Dr Anjan Dutta",
+    "email": "anjan.dutta@surrey.ac.uk"
+  }
+}

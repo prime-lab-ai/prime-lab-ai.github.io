@@ -1,0 +1,41 @@
+{
+  "visibleCount": 4,
+  "items": [
+    {
+      "date": "2026-12",
+      "text": "Our {link} at NeurIPS investigates how well models generalise to new domains.",
+      "linkText": "circuit alignment study",
+      "url": "https://ayanban011.github.io/cas.html"
+    },
+    {
+      "date": "2026-09",
+      "text": "Our ECCV paper explores how to {link} in generated videos.",
+      "linkText": "control human motion and camera movement",
+      "url": "https://robinhood256100.github.io/web-disp/"
+    },
+    {
+      "date": "2026-07",
+      "text": "{link}, our work on identifying rare attributes in text-to-image models, appears at ICML.",
+      "linkText": "RAIGen",
+      "url": "https://vssilpa.github.io/RAIGen_webpage/"
+    },
+    {
+      "date": "2026-06",
+      "text": "We released the {link} on counting objects in images and generating a specified number of objects.",
+      "linkText": "ABACUS preprint",
+      "url": "https://arxiv.org/abs/2606.23835"
+    },
+    {
+      "date": "2025-12",
+      "text": "Our NeurIPS paper {link} examines how to reduce bias in generated images while preserving the prompt’s meaning.",
+      "linkText": "RespoDiff",
+      "url": "https://vssilpa.github.io/respodiff_project_page/"
+    },
+    {
+      "date": "2025-07",
+      "text": "At ICML, we explored why models sometimes {link} during training.",
+      "linkText": "ignore an entire modality",
+      "url": "https://proceedings.mlr.press/v267/chaudhuri25a.html"
+    }
+  ]
+}

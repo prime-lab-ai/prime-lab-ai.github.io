@@ -1,0 +1,106 @@
+{
+  "lead": {
+    "name": "Dr Anjan Dutta",
+    "url": "https://www.surrey.ac.uk/people/anjan-dutta",
+    "role": "Senior Lecturer in Artificial Intelligence, University of Surrey",
+    "topic": "Computer Vision, Multimodal Learning and Interpretable AI",
+    "photo": "images/members/anjan-dutta.jpg",
+    "website": "https://sites.google.com/site/2adutta/"
+  },
+  "current": [
+    {
+      "name": "Silpa Vadakkeeveetil Sreelatha",
+      "url": "https://vssilpa.github.io/",
+      "role": "PhD Student",
+      "years": "2023–present",
+      "topic": "Identifying rare attributes and reducing bias in text-to-image models",
+      "jointSupervisors": [
+        "Serge Belongie",
+        "Muhammad Awais"
+      ]
+    },
+    {
+      "name": "Ayan Banerjee",
+      "url": "https://ayanban011.github.io/",
+      "role": "PhD Student",
+      "years": "2023–present",
+      "topic": "Using neural circuits to predict how models generalise to new domains",
+      "jointSupervisors": [
+        "Josep Lladós"
+      ]
+    },
+    {
+      "name": "Alex McDermott",
+      "url": "https://www.surrey.ac.uk/people/alex-mcdermott",
+      "role": "PhD Student",
+      "years": "2024–present",
+      "topic": "Reducing bias in generated images without retraining the model",
+      "jointSupervisors": [
+        "Yi-Zhe Song",
+        "Angela Chan"
+      ]
+    },
+    {
+      "name": "Heng (Helen) Rao",
+      "url": "https://www.surrey.ac.uk/people/heng-rao",
+      "role": "PhD Student",
+      "years": "2024–present",
+      "topic": "Multimodal language models that combine text and images",
+      "jointSupervisors": [
+        "Xiatian Zhu"
+      ]
+    },
+    {
+      "name": "Chaitat Utintu",
+      "url": "https://www.surrey.ac.uk/people/chaitat-utintu",
+      "role": "PhD Student",
+      "years": "2025–present",
+      "topic": "Image and video generation and sketch-based design tools",
+      "jointSupervisors": [
+        "Yi-Zhe Song",
+        "Pinaki Nath Chowdhury"
+      ]
+    }
+  ],
+  "alumni": [
+    {
+      "name": "Faisal Alamri",
+      "url": "https://github.com/FaisalAlamri0",
+      "role": "Postdoctoral Researcher",
+      "years": "2020-2021",
+      "topic": "Attention mechanisms for recognising unseen object classes"
+    },
+    {
+      "name": "Abhra Chaudhuri",
+      "url": "https://sites.google.com/view/abhrachaudhuri/",
+      "role": "PhD Student",
+      "years": "2021–2024",
+      "topic": "Multi-view representation learning for fine-grained recognition",
+      "jointSupervisors": [
+        "Zeynep Akata"
+      ]
+    },
+    {
+      "name": "Anindya Mondal",
+      "url": "https://mondalanindya.github.io/",
+      "role": "PhD Student",
+      "years": "2022–2026",
+      "topic": "Counting objects in images and generating images with a specified object count",
+      "jointSupervisors": [
+        "Xiatian Zhu",
+        "Joaquin M. Prada"
+      ]
+    },
+    {
+      "name": "Deyin Liu",
+      "url": "https://orcid.org/0000-0002-0371-9921",
+      "role": "Visiting Researcher",
+      "years": "2024-2026",
+      "topic": "Personalised text-to-video generation and temporally consistent video editing"
+    }
+  ],
+  "join": {
+    "text": "We welcome enquiries about PhD research, internships and collaborations. Email {email} with your background, a research question you would like to explore and how it relates to our work.",
+    "email": "anjan.dutta@surrey.ac.uk"
+  }
+}
