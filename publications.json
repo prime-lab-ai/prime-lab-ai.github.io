@@ -1,0 +1,318 @@
+{
+  "selectedKeys": [
+    "banerjee2026circuit",
+    "mondal2026abacus",
+    "sreelatha2026raigen",
+    "sreelatha2025respodiff",
+    "chaudhuri2025collapse",
+    "mondal2025omnicount",
+    "chaudhuri2024proxies",
+    "sreelatha2024denetdm",
+    "chaudhuri2023datafree",
+    "alaniz2022primitives"
+  ],
+  "venues": {
+    "TMLR": "Transactions on Machine Learning Research",
+    "ACM TOG": "ACM Transactions on Graphics",
+    "PR": "Pattern Recognition",
+    "TPAMI": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+    "NEUCOM": "Neurocomputing",
+    "WACV": "Winter Conference on Applications of Computer Vision",
+    "NeurIPS": "Advances in Neural Information Processing Systems",
+    "ECCV": "European Conference on Computer Vision",
+    "ICML": "International Conference on Machine Learning",
+    "CVPRW": "Conference on Computer Vision and Pattern Recognition Workshops (CVEU)",
+    "AAAI": "AAAI Conference on Artificial Intelligence",
+    "ICLR": "International Conference on Learning Representations",
+    "ICCVW": "International Conference on Computer Vision Workshops",
+    "CVPR": "IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+    "BMVC": "British Machine Vision Conference",
+    "GCPR": "German Conference on Pattern Recognition",
+    "IMVIP": "Irish Machine Vision and Image Processing Conference"
+  },
+  "papers": [
+    {
+      "key": "wasi2027radi3n",
+      "year": 2027,
+      "venue": "WACV",
+      "title": "RADI3N: GeometRic ImAge EDiting via ParametrIc 3D CoNtrol",
+      "authors": "Abdul Wasi and Akhil V S S Gorugantu and Mahesh Bhosale and Anjan Dutta and Junsong Yuan and Sauradip Nag and David Doermann",
+      "arxiv": "2610.40973",
+      "location": "Florida, USA",
+      "forthcoming": true
+    },
+    {
+      "key": "mondal2026countloop",
+      "year": 2026,
+      "venue": "TMLR",
+      "journal": true,
+      "title": "CountLoop: Training-Free High-Instance Image Generation via Iterative Agent Guidance",
+      "authors": "Anindya Mondal and Sauradip Nag and Ayan Banerjee and Josep Lladós and Xiatian Zhu and Anjan Dutta",
+      "arxiv": "2508.16644"
+    },
+    {
+      "key": "mondal2026abacus",
+      "year": 2026,
+      "venue": "ACM TOG",
+      "journal": true,
+      "title": "ABACUS: Adapting Unified Foundation Model for Bridging Image Count Understanding and Generation",
+      "authors": "Anindya Mondal and Sauradip Nag and Anjan Dutta",
+      "arxiv": "2606.23835",
+      "details": "2025 impact factor 13.0 · Computer Science, Software Engineering · Q1"
+    },
+    {
+      "key": "liu2026consistency",
+      "year": 2026,
+      "venue": "PR",
+      "title": "Beyond Consistency: Preserving Temporal Structure in Zero-Shot Video Editing",
+      "authors": "Deyin Liu and Yisheng Ding and Zhe Jin and Xiatian Zhu and Anjan Dutta and Lin Wu",
+      "arxiv": "2606.08780",
+      "url": "https://doi.org/10.1016/j.patcog.2026.114081",
+      "journal": true,
+      "details": "2025 impact factor 9.1 · Computer Science, Artificial Intelligence · Q1"
+    },
+    {
+      "key": "banerjee2026circuit",
+      "year": 2026,
+      "venue": "NeurIPS",
+      "title": "Can Circuit Alignment Predict OOD Generalization?",
+      "authors": "Ayan Banerjee and Abhra Chaudhuri and Josep Lladós and Umapada Pal and Anjan Dutta",
+      "arxiv": "2609.31996",
+      "project": "https://ayanban011.github.io/cas.html",
+      "code": "https://github.com/ayanban011/ACE",
+      "location": "Sydney, Australia",
+      "details": "Acceptance rate 25.7%"
+    },
+    {
+      "key": "liu2026scene",
+      "year": 2026,
+      "venue": "ECCV",
+      "title": "3D Scene-Adaptive Trajectory-Controllable Human Image Animation with Camera Movement",
+      "authors": "Deyin Liu and Jicheng Xu and Lin Yuanbo Wu and Xiaowei Zhao and Xiatian Zhu and Zhe Jin and Anjan Dutta",
+      "arxiv": "2606.30514",
+      "project": "https://robinhood256100.github.io/web-disp/",
+      "code": "https://github.com/robinhood256100/stc",
+      "location": "Malmö, Sweden",
+      "details": "Acceptance rate 27.5%"
+    },
+    {
+      "key": "sreelatha2026raigen",
+      "year": 2026,
+      "venue": "ICML",
+      "title": "RAIGen: Rare Attribute Identification in Text-to-Image Generative Models",
+      "authors": "Silpa Vadakkeeveetil Sreelatha and Dan Wang and Serge Belongie and Muhammad Awais and Anjan Dutta",
+      "arxiv": "2602.06806",
+      "url": "https://proceedings.mlr.press/v306/vadakkeeveetil-sreelatha26a.html",
+      "project": "https://vssilpa.github.io/RAIGen_webpage/",
+      "code": "https://github.com/VSSILPA/RAIGen",
+      "location": "Seoul, South Korea",
+      "details": "Acceptance rate 26.6%"
+    },
+    {
+      "key": "banerjee2026craftsvg",
+      "year": 2026,
+      "venue": "WACV",
+      "title": "CraftSVG: Multi-Object Text-to-SVG Synthesis via Layout Guided Diffusion",
+      "authors": "Ayan Banerjee and Nityanand Mathur and Josep Lladós and Umapada Pal and Anjan Dutta",
+      "arxiv": "2404.00412",
+      "location": "Tucson, USA",
+      "details": "Round 1 acceptance rate 6.4%"
+    },
+    {
+      "key": "sreelatha2025respodiff",
+      "year": 2025,
+      "venue": "NeurIPS",
+      "title": "RespoDiff: Dual-Module Bottleneck Transformation for Responsible & Faithful T2I Generation",
+      "authors": "Silpa Vadakkeeveetil Sreelatha and Sauradip Nag and Muhammad Awais and Serge Belongie and Anjan Dutta",
+      "arxiv": "2509.15257",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2025/hash/3cb4afdb1f00d8c15cfdcd134eb8bfd6-Abstract-Conference.html",
+      "project": "https://vssilpa.github.io/respodiff_project_page/",
+      "code": "https://github.com/VSSILPA/respodiff",
+      "location": "San Diego, USA",
+      "details": "Acceptance rate 24.5%"
+    },
+    {
+      "key": "chaudhuri2025collapse",
+      "year": 2025,
+      "venue": "ICML",
+      "title": "A Closer Look at Multimodal Representation Collapse",
+      "authors": "Abhra Chaudhuri and Anjan Dutta and Tu Bui and Serban Georgescu",
+      "arxiv": "2505.22483",
+      "url": "https://proceedings.mlr.press/v267/chaudhuri25a.html",
+      "project": "https://abhrac.github.io/mmcollapse/",
+      "location": "Vancouver, Canada",
+      "details": "Acceptance rate 26.9% · Spotlight poster 2.6%"
+    },
+    {
+      "key": "mathur2025clipdraw",
+      "year": 2025,
+      "venue": "CVPRW",
+      "title": "CLIPDraw++: Text-to-Sketch Synthesis with Simple Primitives",
+      "authors": "Nityanand Mathur and Shyam Marjit and Abhra Chaudhuri and Anjan Dutta",
+      "stars": [
+        0,
+        1
+      ],
+      "arxiv": "2312.02345",
+      "location": "Nashville, USA"
+    },
+    {
+      "key": "mondal2025omnicount",
+      "year": 2025,
+      "venue": "AAAI",
+      "title": "OmniCount: Multi-label Object Counting with Semantic-Geometric Priors",
+      "authors": "Anindya Mondal and Sauradip Nag and Xiatian Zhu and Anjan Dutta",
+      "stars": [
+        0,
+        1
+      ],
+      "arxiv": "2403.05435",
+      "location": "Philadelphia, USA",
+      "details": "Acceptance rate 23.4%"
+    },
+    {
+      "key": "chaudhuri2024proxies",
+      "year": 2024,
+      "venue": "TPAMI",
+      "journal": true,
+      "title": "Relational Proxies: Fine-Grained Relationships as Zero-Shot Discriminators",
+      "authors": "Abhra Chaudhuri and Massimiliano Mancini and Zeynep Akata and Anjan Dutta",
+      "url": "https://doi.org/10.1109/TPAMI.2024.3408913",
+      "details": "2024 impact factor 18.6 · Computer Science, Artificial Intelligence · Q1"
+    },
+    {
+      "key": "sreelatha2024denetdm",
+      "year": 2024,
+      "venue": "NeurIPS",
+      "title": "DeNetDM: Debiasing by Network Depth Modulation",
+      "authors": "Silpa Vadakkeeveetil Sreelatha and Adarsh Kappiyath and Abhra Chaudhuri and Anjan Dutta",
+      "arxiv": "2403.19863",
+      "url": "https://proceedings.nips.cc/paper_files/paper/2024/hash/b40d5797756800c97f3d525c2e4c8357-Abstract-Conference.html",
+      "project": "https://vssilpa.github.io/denetdm/",
+      "code": "https://github.com/kadarsh22/DeNetDM",
+      "location": "Vancouver, Canada",
+      "details": "Acceptance rate 25.8%",
+      "stars": [
+        0,
+        1
+      ]
+    },
+    {
+      "key": "chaudhuri2024invariances",
+      "year": 2024,
+      "venue": "ICLR",
+      "title": "Learning Conditional Invariances through Non-Commutativity",
+      "authors": "Abhra Chaudhuri and Serban Georgescu and Anjan Dutta",
+      "url": "https://openreview.net/forum?id=tUVG9nGzgE",
+      "location": "Vienna, Austria",
+      "details": "Acceptance rate 31.0%"
+    },
+    {
+      "key": "alamri2023mechanisms",
+      "year": 2023,
+      "venue": "NEUCOM",
+      "title": "Implicit and Explicit Attention Mechanisms For Zero-Shot Learning",
+      "authors": "Faisal Alamri and Anjan Dutta",
+      "url": "https://doi.org/10.1016/j.neucom.2023.03.009",
+      "journal": true,
+      "details": "2023 impact factor 5.5 · Computer Science, Artificial Intelligence · Q2"
+    },
+    {
+      "key": "chaudhuri2023transitivity",
+      "year": 2023,
+      "venue": "NeurIPS",
+      "title": "Transitivity Recovering Decompositions: Interpretable and Robust Fine-Grained Relationships",
+      "authors": "Abhra Chaudhuri and Massimiliano Mancini and Zeynep Akata and Anjan Dutta",
+      "arxiv": "2310.15999",
+      "location": "New Orleans, USA",
+      "details": "Acceptance rate 26.1%"
+    },
+    {
+      "key": "mondal2023msqnet",
+      "year": 2023,
+      "venue": "ICCVW",
+      "workshop": "NIVT",
+      "title": "MSQNet: Actor-agnostic Action Recognition with Multi-modal Query",
+      "authors": "Anindya Mondal and Sauradip Nag and Joaquin M Prada and Xiatian Zhu and Anjan Dutta",
+      "stars": [
+        0,
+        1,
+        4
+      ],
+      "arxiv": "2307.10763",
+      "location": "Paris, France"
+    },
+    {
+      "key": "chaudhuri2023datafree",
+      "year": 2023,
+      "venue": "CVPR",
+      "title": "Data-Free Sketch-Based Image Retrieval",
+      "authors": "Abhra Chaudhuri and Ayan Kumar Bhunia and Yi-Zhe Song and Anjan Dutta",
+      "arxiv": "2303.07775",
+      "month": "June",
+      "location": "Vancouver, Canada",
+      "details": "Acceptance rate 25.8%"
+    },
+    {
+      "key": "chaudhuri2022fusion",
+      "year": 2022,
+      "venue": "BMVC",
+      "title": "Cross-Modal Fusion Distillation for Fine-Grained Sketch-Based Image Retrieval",
+      "authors": "Abhra Chaudhuri and Massimiliano Mancini and Yanbei Chen and Zeynep Akata and Anjan Dutta",
+      "arxiv": "2210.10486",
+      "location": "London, UK",
+      "details": "Acceptance rate 38%"
+    },
+    {
+      "key": "chaudhuri2022proxies",
+      "year": 2022,
+      "venue": "NeurIPS",
+      "title": "Relational Proxies: Emergent Relationships as Fine-Grained Discriminators",
+      "authors": "Abhra Chaudhuri and Massimiliano Mancini and Zeynep Akata and Anjan Dutta",
+      "arxiv": "2210.02149",
+      "location": "New Orleans, USA",
+      "details": "Acceptance rate 25.6% · Spotlight"
+    },
+    {
+      "key": "alaniz2022primitives",
+      "year": 2022,
+      "venue": "ECCV",
+      "title": "Abstracting Sketches through Simple Primitives",
+      "authors": "Stephan Alaniz and Massimiliano Mancini and Anjan Dutta and Diego Marcos and Zeynep Akata",
+      "arxiv": "2207.13543",
+      "location": "Tel Aviv, Israel",
+      "details": "Acceptance rate 28.0%"
+    },
+    {
+      "key": "alamri2021attention",
+      "year": 2021,
+      "venue": "GCPR",
+      "title": "Implicit and Explicit Attention for Zero-Shot Learning",
+      "authors": "Faisal Alamri and Anjan Dutta",
+      "arxiv": "2110.00860",
+      "location": "Bonn, Germany"
+    },
+    {
+      "key": "dutta2021concurrent",
+      "year": 2021,
+      "venue": "ICCVW",
+      "workshop": "DeepMTL",
+      "title": "Concurrent Discrimination and Alignment for Self-Supervised Feature Learning",
+      "authors": "Anjan Dutta and Massimiliano Mancini and Zeynep Akata",
+      "arxiv": "2108.08562",
+      "location": "Virtual",
+      "month": "October"
+    },
+    {
+      "key": "alamri2021multihead",
+      "year": 2021,
+      "venue": "IMVIP",
+      "title": "Multi-Head Self-Attention via Vision Transformer for Zero-Shot Learning",
+      "authors": "Faisal Alamri and Anjan Dutta",
+      "arxiv": "2108.00045",
+      "location": "Dublin, Ireland",
+      "month": "September",
+      "code": "https://github.com/FaisalAlamri0/ViT-ZSL"
+    }
+  ]
+}
