@@ -5,13 +5,138 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Projects · PRIME Lab</title>
   <meta name="description" content="Explore funded research projects, UKRI AIRR compute allocations and NVIDIA hardware awards involving Dr Anjan Dutta and collaborators.">
-  <link rel="stylesheet" href="assets/style.css">
-  <script src="assets/script.js" defer></script>
+  <style>
+:root{color-scheme:light;--paper:white;--ink:#23202b;--text:#39373f;--muted:#64616e;--accent:#733da3;--line:#e6e3e9;--soft:#f5effa;--badge:#6c3b91}
+:root[data-theme=dark]{color-scheme:dark;--paper:#1a1820;--ink:#f6f3fa;--text:#e0dce6;--muted:#bdb6c7;--accent:#d2a4ff;--line:#3d3846;--soft:#34263f;--badge:#73429c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--text);font:1.04rem/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+a{color:var(--accent);text-decoration:none;text-underline-offset:3px}
+a:hover{text-decoration:underline}
+button,input{font:inherit;color:inherit}
+button{background:none;padding:0;border:0;cursor:pointer}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.wrap{width:min(1090px,90%);margin:auto}
+header{border-bottom:1px solid var(--line);background:var(--paper)}
+.bar,nav,.identity,.contact,.actions,footer .wrap,.sectionHead{display:flex;align-items:center}
+.bar,footer .wrap,.sectionHead{justify-content:space-between}
+.bar{min-height:64px}
+.identity img{display:block;width:152px;height:auto;filter:brightness(0)}
+[data-theme=dark] .identity img{filter:none}
+nav a:hover{text-decoration:none}
+nav{gap:27px;font-size:.97rem}
+nav a{color:var(--text);padding:19px 0 17px;border-bottom:2px solid transparent}
+nav a:hover,nav a[aria-current]{color:var(--accent)}
+nav a[aria-current]{border-color:var(--accent);font-weight:600}
+#theme{border-radius:50%;display:grid;place-items:center;width:34px;height:34px;color:var(--ink)}
+#theme:hover{background:var(--soft)}
+.moon{width:17px;height:17px;display:block;box-shadow:-5px 3px 0 1px currentColor;border-radius:50%;transform:translate(3px,-2px) rotate(-12deg)}
+[data-theme=dark] .moon{box-shadow:none;transform:none;display:grid;place-content:center}
+[data-theme=dark] .moon:after{content:"☀";font-size:1.6rem}
+main{padding:39px 0 48px;min-height:calc(100vh - 145px)}
+h1,h2,h3{margin:0;line-height:1.22;color:var(--ink);font-weight:500}
+h1:focus{outline:none}
+h1{font-size:2.55rem;letter-spacing:-.04em;margin-bottom:22px}
+h1 strong{font-weight:690}
+#home h1{margin:0 0 3px;font-weight:400;font-size:2.85rem}
+h2{font-size:1.85rem;letter-spacing:-.03em;margin:32px 0 14px}
+h3{font-size:1.09rem;font-weight:600;line-height:1.42}
+p{margin:0 0 13px}
+footer{border-top:1px solid var(--line);font-size:.9rem;color:var(--muted)}
+footer .wrap{padding:20px 0;gap:10px;flex-wrap:wrap}
+footer a+a{margin-left:16px}
+[hidden]{display:none!important}
+@media(max-width:850px){
+nav{gap:16px}.intro{grid-template-columns:1fr 152px;gap:4%}.bar{min-height:58px}
+}
+@media(max-width:730px){
+body{font-size:1rem}.wrap{width:91%}.bar{flex-wrap:wrap;padding-top:13px}.identity img{width:134px}nav{width:100%;gap:12px;justify-content:space-between;font-size:.9rem;flex-wrap:wrap}nav a{padding:12px 0 10px}#theme{position:absolute;right:4%;top:11px}
+main{padding:25px 0 30px}.intro{display:block}#home .portraitLink{float:right;width:clamp(80px,22vw,126px);margin:0 0 12px 13px}
+#home h1,h1{font-size:2.15rem}.tag{font-size:1.06rem;margin-bottom:18px}.contact{font-size:.91rem}.contact a+a:before{margin:0 9px}
+h2{font-size:1.55rem}.sectionHead{margin:26px 0 11px;align-items:baseline}.sectionHead a,.sectionHead button{font-size:.875rem;white-space:nowrap}
+.news li{grid-template-columns:78px 1fr;gap:6px;line-height:1.48;padding:8px 0}.news time{font-size:.86rem}
+.paper{display:block}.venue{flex-direction:row;gap:9px;margin-bottom:8px;width:auto}.venue span{width:auto;padding:2px 10px}
+.paper h3{font-size:1.05rem}.member{display:block}.member .position{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline;margin:2px 0 5px}.member .years{margin:0}.member .topic{display:block}#team .intro{display:grid;grid-template-columns:88px 1fr;gap:16px}#team .intro p{margin-bottom:3px}
+}
+@media(max-width:385px){nav{gap:5px;font-size:.81rem}.sectionHead h2{font-size:1.36rem}.contact a+a:before{margin:0 6px}}
+/* Projects */
+.projectTop {
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:12px 24px;
+  flex-wrap:wrap;
+  margin-bottom:30px;
+}
+.projectTop h1 {margin:0}
+.projectLinks {display:flex;flex-wrap:wrap;gap:5px 22px;font-size:.94rem}
+.projectLinks a::after {content:" ↓";font-size:.92em}
+.awardSection {scroll-margin-top:20px}
+.awardSection + .awardSection {margin-top:44px}
+.awardSection h2 {margin:0 0 7px;font-size:clamp(1.42rem,2.3vw,1.74rem);font-weight:550}
+.awardIntro,.hardwareInfo {color:var(--muted);font-size:.96rem;margin:0 0 16px}
+.hardwareInfo {margin-top:30px}
+.awardList {border-bottom:1px solid var(--line)}
+.award {border-top:1px solid var(--line)}
+.award summary {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 195px 18px;
+  align-items:start;
+  gap:18px;
+  padding:18px 4px 18px 0;
+  cursor:pointer;
+  list-style:none;
+}
+.award summary::-webkit-details-marker {display:none}
+.award summary::after {
+  content:"";
+  width:8px;
+  height:8px;
+  border:solid var(--accent);
+  border-width:0 1.6px 1.6px 0;
+  transform:rotate(45deg);
+  justify-self:center;
+  margin-top:6px;
+}
+.award details[open] summary::after {transform:rotate(225deg);margin-top:11px}
+.awardTitle {display:block;color:var(--ink);font-weight:550;line-height:1.42;overflow-wrap:anywhere}
+.awardTitle strong,.award summary:hover .awardTitle {color:var(--accent)}
+.awardMeta,.awardValue {font-size:.91rem;color:var(--muted);line-height:1.45}
+.awardMeta {display:flex;flex-wrap:wrap;gap:3px 0;margin-top:5px}
+.awardMeta span + span {border-left:1px solid var(--line);padding-left:12px;margin-left:12px}
+.awardValue {display:grid;gap:5px;text-align:right;font-variant-numeric:tabular-nums}
+.awardValue strong {font-size:1.02rem;color:var(--accent);font-weight:600}
+.awardDescription {margin:-5px 0 18px;max-width:78ch;font-size:.96rem}
+.awardDescription p {margin:0 0 4px}
+.projectContact {margin-top:35px;font-size:.96rem}
+@media(max-width:730px) {
+  .projectTop {margin-bottom:26px}
+  .award summary {grid-template-columns:minmax(0,1fr) 16px;gap:8px;padding:16px 2px 16px 0}
+  .award summary::after {grid-column:2;grid-row:1}
+  .awardMeta {display:grid}
+  .awardMeta span + span {border:none;padding:0;margin:0}
+  .awardValue {text-align:left;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px}
+  .awardValue strong {font-size:.96rem}
+  .awardSection + .awardSection {margin-top:32px}
+}
+
+.awardBody {min-width:0}
+.award summary:focus-visible {outline-offset:2px}
+@media(max-width:420px) {
+ .projectLinks {gap:6px 14px;font-size:.86rem}
+ .projectTop {display:block}
+ .projectTop h1 {margin-bottom:12px}
+}
+@media print {
+ .projectLinks,nav,footer {display:none}
+ .award {break-inside:avoid}
+}
+  </style>
+  
 </head>
 <body data-page="projects">
 <header>
   <div class="wrap bar">
-    <a class="identity" href="https://www.surrey.ac.uk/"><img src="images/surrey.svg" alt="University of Surrey" width="1220" height="320"></a>
+    <a class="identity" href="https://www.surrey.ac.uk/"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjIwIDMyMCI+PHBhdGggZD0iTTM4NC4wNCAxMDEuMjNWNjcuNjVoLTcuNDN2LTguMDloMjQuNDV2OC4wOWgtMy41N2MtMS40MSAwLTIuNzMgMS42OS0yLjczIDIuOTJ2MjkuNjNjMCAxNi45My03LjkgMjUuOTYtMjUuOTYgMjUuOTZzLTI2LjQzLTkuMDMtMjYuNDMtMjUuOTZWNzAuNTdjMC0xLjIyLTEuMzItMi45Mi0yLjczLTIuOTJoLTMuNjd2LTguMDloMjguNXY4LjA5aC03LjQzdjMzLjU4YzAgMTIuMzIgNC45OSAxNS41MiAxMy40NSAxNS41MnMxMy41NC0zLjIgMTMuNTQtMTUuNTJabTM0LjcxIDE2LjM2aDMuNTdjMS40MSAwIDIuNzMtMS42OSAyLjczLTIuOTJWNzAuNTZjMC0xLjIyLTEuMzItMi45Mi0yLjczLTIuOTJoLTMuNTd2LTguMDloMjEuMDdsMjYuMTUgNDIuMjNoLjI4VjY3LjY0aC03LjM0di04LjA5aDI0LjI3djguMDloLTMuNDhjLTEuMzIgMC0yLjYzIDEuNjktMi42MyAyLjkydjU0LjgzaC0xMi40MmwtMjguNTktNDUuOWgtLjI4djM4LjA5aDcuNTN2Ny44MWgtMjQuNTV2LTcuODFabTg0LjcyIDBoNC4zM2MxLjMyIDAgMi42My0xLjY5IDIuNjMtMi45MlY3MC41NmMwLTEuMjItMS4zMi0yLjkyLTIuNjMtMi45MmgtNC4zM3YtOC4wOWgyOC42OXY4LjA5aC00LjMzYy0xLjQxIDAtMi42MyAxLjY5LTIuNjMgMi45MnY0NC4xMWMwIDEuMjIgMS4yMiAyLjkyIDIuNjMgMi45Mmg0LjMzdjcuODFoLTI4LjY5em01Mi4yLTQ3LjRjLS41Ni0xLjQxLTEuNjktMi41NC0zLjEtMi41NGgtMi4xNnYtOC4wOWgyNy4yOHY4LjA5aC03LjgxbDE0LjM5IDQzLjkyaC4xOWwxMi43LTM3LjUzYzEuNDEtNC4xNC40Ny02LjQtMy4yLTYuNGgtMy40OHYtOC4wOWgyNC43NHY4LjA5aC0xLjk3Yy0xLjYgMC0zLjAxIDEuMjItMy41NyAyLjkybC0xOS44NSA1NC44M2gtMTQuOTVsLTE5LjE5LTU1LjIxWm03Ny43OSA0Ny40aDMuNTdjMS40MSAwIDIuNzMtMS42OSAyLjczLTIuOTJWNzAuNTZjMC0xLjIyLTEuMzItMi45Mi0yLjczLTIuOTJoLTMuNTd2LTguMDloNTIuNDh2MTguODFoLTguODRsLTEuNDEtMTAuMDZoLTIxLjI2djE5LjU2aDkuMjJsLjg1LTcuNTJoOC40NnYyMy4yM2gtOC40NmwtLjc1LTcuNTNoLTkuMzF2MjAuODhoMjEuOTFsMS4zMi0xMS4zOGg5LjMxdjE5Ljg0aC01My41MnYtNy44MVptOTUuMzctMjAuNXYyMC41MWg4LjE4djcuODFoLTI5LjE1di03LjgxaDMuNTdjMS40MSAwIDIuNzMtMS42OSAyLjczLTIuOTJWNzAuNTdjMC0xLjIyLTEuMzItMi45Mi0yLjczLTIuOTJoLTMuNTd2LTguMDloMjguNGMxNi4zNyAwIDI2LjE1IDYuMDIgMjYuMTUgMTguNTMgMCA4Ljg0LTUuMzYgMTIuOTgtMTUuMDUgMTQuODZ2LjM4YzcuNDMgMS40MSAxMC42MyA0LjQyIDEzLjQ1IDE1LjE0bDEuNzkgNi43N2MuNDcgMS42OSAxLjUgMi4zNSAyLjM1IDIuMzVoMy4xdjcuODFoLTE4LjcybC0zLjEtMTcuODdjLTEuMDMtNy45OS0zLjU3LTEwLjQ0LTExLjM4LTEwLjQ0em0wLTcuMzRoNy4wNWM5LjUgMCAxMS40Ny00LjUxIDExLjQ3LTEwLjgycy0xLjk3LTEwLjcyLTExLjQ3LTEwLjcyaC03LjA1em02OS43NSAzNS42NWgtMTEuMTl2LTE5Ljg0aDkuOTdsMS4zMiAxMC4yNWMyLjI1Ljg1IDQuODkgMS40MSA5LjU5IDEuNDEgNy45OSAwIDExLjQ3LTMuNjcgMTEuNDctOS40MSAwLTcuNjItOC4wOS04LjQ2LTE3LjIxLTExLjEtOC43NS0yLjU0LTE0LjMtNy43MS0xNC4zLTE4LjYyIDAtMTIuNTEgOC43NS0xOS4yOCAyMi42Ny0xOS4yOCA0LjUyIDAgOC4wOS4zOCA5Ljk3Ljc1aDEwLjM1djE3Ljk2aC05Ljc4bC0xLjMyLTguNjVjLTEuOTctLjc1LTQuNjEtMS4zMi04LjY1LTEuMzItNi45NiAwLTEwLjgxIDIuODItMTAuODEgOC40NiAwIDYuODcgNi44NiA4LjM3IDE0Ljc3IDEwLjQ0IDExLjg1IDMuMSAxNy44NyA3LjI0IDE3Ljg3IDE5IDAgMTMuNDUtOC41NiAyMC42OS0yNC41NSAyMC42OS00LjIzIDAtNy43MS0uMzgtMTAuMTYtLjc1Wm01NS44My03LjgxaDQuMzNjMS4zMiAwIDIuNjMtMS42OSAyLjYzLTIuOTJWNzAuNTZjMC0xLjIyLTEuMzItMi45Mi0yLjYzLTIuOTJoLTQuMzN2LTguMDloMjguNjl2OC4wOWgtNC4zM2MtMS40MSAwLTIuNjQgMS42OS0yLjY0IDIuOTJ2NDQuMTFjMCAxLjIyIDEuMjIgMi45MiAyLjY0IDIuOTJoNC4zM3Y3LjgxaC0yOC42OXptNjEuOTMgMGg0LjE0YzEuNDEgMCAyLjczLTEuNjkgMi43My0yLjkyVjY4LjAyaC0xMC42M2wtMS4wNCAxMy43M2gtOS4xMnYtMjIuMmg1Ni4zNHYyMi4yaC05LjEybC0xLjEzLTEzLjczaC0xMC42M3Y0Ni42NWMwIDEuMjIgMS4zMiAyLjkyIDIuNzMgMi45Mmg0LjE0djcuODFoLTI4LjR2LTcuODFabTc2LjQ4IDBoNC4xNGMxLjQxIDAgMi43My0xLjY5IDIuNzMtMi45MlY5OC40OUw5ODEuMzUgNjkuOGMtLjg1LTEuMzItMS44OC0yLjE2LTMuMDEtMi4xNmgtMi4xNnYtOC4wOWgyNi45OXY4LjA5aC03LjQzTDEwMDkgODkuMzdoLjE5bDkuMjItMTUuMTRjMi40NC00LjE0Ljc1LTYuNTgtMy4yLTYuNThoLTIuNzN2LTguMDloMjQuNDZ2OC4wOWgtMS42Yy0xLjQxIDAtMi43My45NC0zLjc2IDIuNTRsLTE3LjIxIDI3Ljc1djE2Ljc0YzAgMS4yMiAxLjMyIDIuOTIgMi43MyAyLjkyaDQuMTR2Ny44MWgtMjguNHYtNy44MVptODYuMDktMjUuMTFjMC0yMS43MyAxNC44Ni0zMy42NyAzMi4yNi0zMy42N3MzMi4yNiAxMS45NSAzMi4yNiAzMy42Ny0xNC44NiAzMy42Ny0zMi4yNiAzMy42Ny0zMi4yNi0xMS45NC0zMi4yNi0zMy42N200OS40Ny4yOGMwLTE2LjE4LTcuMzMtMjQuMTctMTcuMjEtMjQuMTdzLTE3LjIxIDcuOTktMTcuMjEgMjQuMTcgNy4yNCAyMy45OCAxNy4yMSAyMy45OCAxNy4yMS03LjkgMTcuMjEtMjMuOThtMjkuNjEgMjQuODNoMy41N2MxLjQxIDAgMi43My0xLjY5IDIuNzMtMi45MlY3MC41NmMwLTEuMjItMS4zMi0yLjkyLTIuNzMtMi45MmgtMy41N3YtOC4wOUgxMjEwdjE5LjU2aC04Ljg0bC0xLjQxLTEwLjgyaC0yMC43OHYyMC45N2g5LjAzbC44NS03LjUzaDguNDd2MjMuOGgtOC40N2wtLjg1LTguMDloLTkuMDN2MjAuMTNoOC4xOHY3LjgxSDExNTh2LTcuODFaTTM2MS4zMiAzMDcuOThoLTI2LjExdi00Mi4yMWgyNC45M2wzLjE0IDE5LjQzYzMuOTIgMS4zNyA4LjY0IDIuMTYgMTYuNDkgMi4xNiAxMy45NCAwIDIwLjYxLTUuNjkgMjAuNjEtMTYuMjkgMC0xMi45Ni0xMy4zNS0xNC43Mi0zMC40Mi0xOS42My0xOS4wNC01LjMtMzMuMzctMTQuOTItMzMuMzctNDAuNjMgMC0yOC40NiAxOS42My00Mi4wMSA0OC44OC00Mi4wMSAxMC44IDAgMTguMDYuNzkgMjIuNzcgMS43N2gyMy4xNnYzOC40N2gtMjQuNTRsLTMuMTQtMTYuNDljLTMuNTMtMS4xOC04LjA1LTIuMTYtMTQuNzItMi4xNi0xMi43NiAwLTE5LjgzIDQuOTEtMTkuODMgMTUuMTIgMCAxMi4xNyAxMS43OCAxNC41MyAyNS41MiAxOC4yNiAyOC4yNyA3LjQ2IDQwLjgzIDE2LjI5IDQwLjgzIDQxLjYyIDAgMjguODYtMTcuMjggNDQuMzYtNTIuMjIgNDQuMzYtOS4wMyAwLTE2LjEtLjc5LTIxLjk5LTEuNzdabTExMC4xMi01MS40M3YtNTkuNjhjMC0yLjM1LTIuNzUtNS42OS01LjUtNS42OWgtNi40OHYtMjAuNjFoNjQuMTl2MjAuNjFoLTE0LjcydjY3LjUzYzAgMjAuODEgOC40NCAyNy4yOSAyMy45NSAyNy4yOXMyNC4xNC02LjQ4IDI0LjE0LTI3LjI5di02Ny41M2gtMTQuNTN2LTIwLjYxaDU0LjE4djIwLjYxaC02LjI4Yy0yLjU1IDAtNS41IDMuMzQtNS41IDUuNjl2NTkuNjhjMCAzNC43NS0xNy44NiA1My01Ni4xNCA1M3MtNTcuMzItMTguMjYtNTcuMzItNTNabTE1My4yNyAzMS42aDYuNjdjMi43NSAwIDUuNjktMy41MyA1LjY5LTUuODl2LTg1LjM5YzAtMi4zNS0yLjk0LTUuNjktNS42OS01LjY5aC02LjY3di0yMC42MWg2My4yMWMzNi45IDAgNTYuMTQgMTIuNzYgNTYuMTQgMzguODcgMCAxNy40Ny05LjYyIDI2Ljg5LTI5LjI1IDMxLjIxdi43OWMxNC45MiAyLjk0IDIxLjU5IDkuMDMgMjYuODkgMzAuMDNsMi45NCAxMS43OGMuOTggMy41NCAzLjE0IDQuOTEgNC45MSA0LjkxaDUuMTF2MTkuODNoLTQzLjk3bC01LjY5LTM3LjNjLTEuNzctMTQuMzMtNi40OC0xOC44NC0yMC4wMi0xOC44NGgtMTAuNnYzNi4zMmgxNS4xMlYzMDhoLTY0Ljc4di0xOS44M1ptNjAuODYtNTUuMzZjMTYuODggMCAyMC44MS03Ljg1IDIwLjgxLTIwLjIycy0zLjkzLTIwLjAyLTIwLjgxLTIwLjAyaC0xMS43OHY0MC4yNHptOTcuMTEgNTUuMzZoNi42N2MyLjc1IDAgNS42OS0zLjUzIDUuNjktNS44OXYtODUuMzljMC0yLjM1LTIuOTQtNS42OS01LjY5LTUuNjloLTYuNjd2LTIwLjYxaDYzLjIxYzM2LjkgMCA1Ni4xNCAxMi43NiA1Ni4xNCAzOC44NyAwIDE3LjQ3LTkuNjIgMjYuODktMjkuMjUgMzEuMjF2Ljc5YzE0LjkyIDIuOTQgMjEuNTkgOS4wMyAyNi44OSAzMC4wM2wyLjk0IDExLjc4Yy45OCAzLjU0IDMuMTQgNC45MSA0LjkxIDQuOTFoNS4xMXYxOS44M2gtNDMuOTdsLTUuNjktMzcuM2MtMS43Ny0xNC4zMy02LjQ4LTE4Ljg0LTIwLjAyLTE4Ljg0aC0xMC42djM2LjMyaDE1LjEyVjMwOGgtNjQuNzh2LTE5LjgzWm02MC44NS01NS4zNmMxNi44OCAwIDIwLjgxLTcuODUgMjAuODEtMjAuMjJzLTMuOTMtMjAuMDItMjAuODEtMjAuMDJoLTExLjc4djQwLjI0em05Ny4xMyA1NS4zNmg2LjY3YzIuNzUgMCA1LjY5LTMuNTMgNS42OS01Ljg5di04NS4zOWMwLTIuMzUtMi45NC01LjY5LTUuNjktNS42OWgtNi42N3YtMjAuNjFoMTEyLjg4djQwLjgzaC0yMS45OWwtMy4zNC0xOC42NWgtMzcuODl2MzQuOTRoMTguMjZsMS41Ny0xMS45OGgyMC4wMnY0NC45NWgtMjAuMDJsLTEuNTctMTIuMTdoLTE4LjI2djM4LjA4aDM4Ljg3bDMuMTQtMjEuNTloMjMuMTZ2NDIuOTlIOTQwLjY1di0xOS44M1ptMTczLjI3IDBoNy42NmMyLjc1IDAgNS41LTMuNTMgNS41LTUuODlWMjUzLjZsLTM2LjUxLTU4LjExYy0xLjU3LTIuNTUtMy45My00LjMyLTYuMDktNC4zMmgtMy45M3YtMjAuNjFoNjAuNjZ2MjAuNjFoLTEzLjk0bDIzLjU2IDM5LjQ2aC4zOWwxNS45LTI2LjVjNC43MS04LjA1IDEuOTYtMTIuOTYtNi40OC0xMi45NmgtNC41MnYtMjAuNjFoNTMuNzl2MjAuNjFoLTIuNzVjLTIuOTQgMC01LjY5IDIuMzYtNy44NSA1LjNsLTM0Ljc1IDU2LjE0djI5LjY0YzAgMi4zNiAyLjk0IDUuODkgNS41IDUuODloNy44NXYxOS44M2gtNjR2LTE5LjgzWk0zODQuMDQgMTAxLjIzVjY3LjY1aC03LjQzdi04LjA5aDI0LjQ1djguMDloLTMuNTdjLTEuNDEgMC0yLjczIDEuNjktMi43MyAyLjkydjI5LjYzYzAgMTYuOTMtNy45IDI1Ljk2LTI1Ljk2IDI1Ljk2cy0yNi40My05LjAzLTI2LjQzLTI1Ljk2VjcwLjU3YzAtMS4yMi0xLjMyLTIuOTItMi43My0yLjkyaC0zLjY3di04LjA5aDI4LjV2OC4wOWgtNy40M3YzMy41OGMwIDEyLjMyIDQuOTkgMTUuNTIgMTMuNDUgMTUuNTJzMTMuNTQtMy4yIDEzLjU0LTE1LjUyWm0zNC43MSAxNi4zNmgzLjU3YzEuNDEgMCAyLjczLTEuNjkgMi43My0yLjkyVjcwLjU2YzAtMS4yMi0xLjMyLTIuOTItMi43My0yLjkyaC0zLjU3di04LjA5aDIxLjA3bDI2LjE1IDQyLjIzaC4yOFY2Ny42NGgtNy4zNHYtOC4wOWgyNC4yN3Y4LjA5aC0zLjQ4Yy0xLjMyIDAtMi42MyAxLjY5LTIuNjMgMi45MnY1NC44M2gtMTIuNDJsLTI4LjU5LTQ1LjloLS4yOHYzOC4wOWg3LjUzdjcuODFoLTI0LjU1di03LjgxWm04NC43MiAwaDQuMzNjMS4zMiAwIDIuNjMtMS42OSAyLjYzLTIuOTJWNzAuNTZjMC0xLjIyLTEuMzItMi45Mi0yLjYzLTIuOTJoLTQuMzN2LTguMDloMjguNjl2OC4wOWgtNC4zM2MtMS40MSAwLTIuNjMgMS42OS0yLjYzIDIuOTJ2NDQuMTFjMCAxLjIyIDEuMjIgMi45MiAyLjYzIDIuOTJoNC4zM3Y3LjgxaC0yOC42OXptNTIuMi00Ny40Yy0uNTYtMS40MS0xLjY5LTIuNTQtMy4xLTIuNTRoLTIuMTZ2LTguMDloMjcuMjh2OC4wOWgtNy44MWwxNC4zOSA0My45MmguMTlsMTIuNy0zNy41M2MxLjQxLTQuMTQuNDctNi40LTMuMi02LjRoLTMuNDh2LTguMDloMjQuNzR2OC4wOWgtMS45N2MtMS42IDAtMy4wMSAxLjIyLTMuNTcgMi45MmwtMTkuODUgNTQuODNoLTE0Ljk1bC0xOS4xOS01NS4yMVptNzcuNzkgNDcuNGgzLjU3YzEuNDEgMCAyLjczLTEuNjkgMi43My0yLjkyVjcwLjU2YzAtMS4yMi0xLjMyLTIuOTItMi43My0yLjkyaC0zLjU3di04LjA5aDUyLjQ4djE4LjgxaC04Ljg0bC0xLjQxLTEwLjA2aC0yMS4yNnYxOS41Nmg5LjIybC44NS03LjUyaDguNDZ2MjMuMjNoLTguNDZsLS43NS03LjUzaC05LjMxdjIwLjg4aDIxLjkxbDEuMzItMTEuMzhoOS4zMXYxOS44NGgtNTMuNTJ2LTcuODFabTk1LjM3LTIwLjV2MjAuNTFoOC4xOHY3LjgxaC0yOS4xNXYtNy44MWgzLjU3YzEuNDEgMCAyLjczLTEuNjkgMi43My0yLjkyVjcwLjU3YzAtMS4yMi0xLjMyLTIuOTItMi43My0yLjkyaC0zLjU3di04LjA5aDI4LjRjMTYuMzcgMCAyNi4xNSA2LjAyIDI2LjE1IDE4LjUzIDAgOC44NC01LjM2IDEyLjk4LTE1LjA1IDE0Ljg2di4zOGM3LjQzIDEuNDEgMTAuNjMgNC40MiAxMy40NSAxNS4xNGwxLjc5IDYuNzdjLjQ3IDEuNjkgMS41IDIuMzUgMi4zNSAyLjM1aDMuMXY3LjgxaC0xOC43MmwtMy4xLTE3Ljg3Yy0xLjAzLTcuOTktMy41Ny0xMC40NC0xMS4zOC0xMC40NHptMC03LjM0aDcuMDVjOS41IDAgMTEuNDctNC41MSAxMS40Ny0xMC44MnMtMS45Ny0xMC43Mi0xMS40Ny0xMC43MmgtNy4wNXptNjkuNzUgMzUuNjVoLTExLjE5di0xOS44NGg5Ljk3bDEuMzIgMTAuMjVjMi4yNS44NSA0Ljg5IDEuNDEgOS41OSAxLjQxIDcuOTkgMCAxMS40Ny0zLjY3IDExLjQ3LTkuNDEgMC03LjYyLTguMDktOC40Ni0xNy4yMS0xMS4xLTguNzUtMi41NC0xNC4zLTcuNzEtMTQuMy0xOC42MiAwLTEyLjUxIDguNzUtMTkuMjggMjIuNjctMTkuMjggNC41MiAwIDguMDkuMzggOS45Ny43NWgxMC4zNXYxNy45NmgtOS43OGwtMS4zMi04LjY1Yy0xLjk3LS43NS00LjYxLTEuMzItOC42NS0xLjMyLTYuOTYgMC0xMC44MSAyLjgyLTEwLjgxIDguNDYgMCA2Ljg3IDYuODYgOC4zNyAxNC43NyAxMC40NCAxMS44NSAzLjEgMTcuODcgNy4yNCAxNy44NyAxOSAwIDEzLjQ1LTguNTYgMjAuNjktMjQuNTUgMjAuNjktNC4yMyAwLTcuNzEtLjM4LTEwLjE2LS43NVptNTUuODMtNy44MWg0LjMzYzEuMzIgMCAyLjYzLTEuNjkgMi42My0yLjkyVjcwLjU2YzAtMS4yMi0xLjMyLTIuOTItMi42My0yLjkyaC00LjMzdi04LjA5aDI4LjY5djguMDloLTQuMzNjLTEuNDEgMC0yLjY0IDEuNjktMi42NCAyLjkydjQ0LjExYzAgMS4yMiAxLjIyIDIuOTIgMi42NCAyLjkyaDQuMzN2Ny44MWgtMjguNjl6bTYxLjkzIDBoNC4xNGMxLjQxIDAgMi43My0xLjY5IDIuNzMtMi45MlY2OC4wMmgtMTAuNjNsLTEuMDQgMTMuNzNoLTkuMTJ2LTIyLjJoNTYuMzR2MjIuMmgtOS4xMmwtMS4xMy0xMy43M2gtMTAuNjN2NDYuNjVjMCAxLjIyIDEuMzIgMi45MiAyLjczIDIuOTJoNC4xNHY3LjgxaC0yOC40di03LjgxWm03Ni40OCAwaDQuMTRjMS40MSAwIDIuNzMtMS42OSAyLjczLTIuOTJWOTguNDlMOTgxLjM1IDY5LjhjLS44NS0xLjMyLTEuODgtMi4xNi0zLjAxLTIuMTZoLTIuMTZ2LTguMDloMjYuOTl2OC4wOWgtNy40M0wxMDA5IDg5LjM3aC4xOWw5LjIyLTE1LjE0YzIuNDQtNC4xNC43NS02LjU4LTMuMi02LjU4aC0yLjczdi04LjA5aDI0LjQ2djguMDloLTEuNmMtMS40MSAwLTIuNzMuOTQtMy43NiAyLjU0bC0xNy4yMSAyNy43NXYxNi43NGMwIDEuMjIgMS4zMiAyLjkyIDIuNzMgMi45Mmg0LjE0djcuODFoLTI4LjR2LTcuODFabTg2LjA5LTI1LjExYzAtMjEuNzMgMTQuODYtMzMuNjcgMzIuMjYtMzMuNjdzMzIuMjYgMTEuOTUgMzIuMjYgMzMuNjctMTQuODYgMzMuNjctMzIuMjYgMzMuNjctMzIuMjYtMTEuOTQtMzIuMjYtMzMuNjdtNDkuNDcuMjhjMC0xNi4xOC03LjMzLTI0LjE3LTE3LjIxLTI0LjE3cy0xNy4yMSA3Ljk5LTE3LjIxIDI0LjE3IDcuMjQgMjMuOTggMTcuMjEgMjMuOTggMTcuMjEtNy45IDE3LjIxLTIzLjk4bTI5LjYxIDI0LjgzaDMuNTdjMS40MSAwIDIuNzMtMS42OSAyLjczLTIuOTJWNzAuNTZjMC0xLjIyLTEuMzItMi45Mi0yLjczLTIuOTJoLTMuNTd2LTguMDlIMTIxMHYxOS41NmgtOC44NGwtMS40MS0xMC44MmgtMjAuNzh2MjAuOTdoOS4wM2wuODUtNy41M2g4LjQ3djIzLjhoLTguNDdsLS44NS04LjA5aC05LjAzdjIwLjEzaDguMTh2Ny44MUgxMTU4di03LjgxWk0zNjEuMzIgMzA3Ljk4aC0yNi4xMXYtNDIuMjFoMjQuOTNsMy4xNCAxOS40M2MzLjkyIDEuMzcgOC42NCAyLjE2IDE2LjQ5IDIuMTYgMTMuOTQgMCAyMC42MS01LjY5IDIwLjYxLTE2LjI5IDAtMTIuOTYtMTMuMzUtMTQuNzItMzAuNDItMTkuNjMtMTkuMDQtNS4zLTMzLjM3LTE0LjkyLTMzLjM3LTQwLjYzIDAtMjguNDYgMTkuNjMtNDIuMDEgNDguODgtNDIuMDEgMTAuOCAwIDE4LjA2Ljc5IDIyLjc3IDEuNzdoMjMuMTZ2MzguNDdoLTI0LjU0bC0zLjE0LTE2LjQ5Yy0zLjUzLTEuMTgtOC4wNS0yLjE2LTE0LjcyLTIuMTYtMTIuNzYgMC0xOS44MyA0LjkxLTE5LjgzIDE1LjEyIDAgMTIuMTcgMTEuNzggMTQuNTMgMjUuNTIgMTguMjYgMjguMjcgNy40NiA0MC44MyAxNi4yOSA0MC44MyA0MS42MiAwIDI4Ljg2LTE3LjI4IDQ0LjM2LTUyLjIyIDQ0LjM2LTkuMDMgMC0xNi4xLS43OS0yMS45OS0xLjc3Wm0xMTAuMTItNTEuNDN2LTU5LjY4YzAtMi4zNS0yLjc1LTUuNjktNS41LTUuNjloLTYuNDh2LTIwLjYxaDY0LjE5djIwLjYxaC0xNC43MnY2Ny41M2MwIDIwLjgxIDguNDQgMjcuMjkgMjMuOTUgMjcuMjlzMjQuMTQtNi40OCAyNC4xNC0yNy4yOXYtNjcuNTNoLTE0LjUzdi0yMC42MWg1NC4xOHYyMC42MWgtNi4yOGMtMi41NSAwLTUuNSAzLjM0LTUuNSA1LjY5djU5LjY4YzAgMzQuNzUtMTcuODYgNTMtNTYuMTQgNTNzLTU3LjMyLTE4LjI2LTU3LjMyLTUzWm0xNTMuMjcgMzEuNmg2LjY3YzIuNzUgMCA1LjY5LTMuNTMgNS42OS01Ljg5di04NS4zOWMwLTIuMzUtMi45NC01LjY5LTUuNjktNS42OWgtNi42N3YtMjAuNjFoNjMuMjFjMzYuOSAwIDU2LjE0IDEyLjc2IDU2LjE0IDM4Ljg3IDAgMTcuNDctOS42MiAyNi44OS0yOS4yNSAzMS4yMXYuNzljMTQuOTIgMi45NCAyMS41OSA5LjAzIDI2Ljg5IDMwLjAzbDIuOTQgMTEuNzhjLjk4IDMuNTQgMy4xNCA0LjkxIDQuOTEgNC45MWg1LjExdjE5LjgzaC00My45N2wtNS42OS0zNy4zYy0xLjc3LTE0LjMzLTYuNDgtMTguODQtMjAuMDItMTguODRoLTEwLjZ2MzYuMzJoMTUuMTJWMzA4aC02NC43OHYtMTkuODNabTYwLjg2LTU1LjM2YzE2Ljg4IDAgMjAuODEtNy44NSAyMC44MS0yMC4yMnMtMy45My0yMC4wMi0yMC44MS0yMC4wMmgtMTEuNzh2NDAuMjR6bTk3LjExIDU1LjM2aDYuNjdjMi43NSAwIDUuNjktMy41MyA1LjY5LTUuODl2LTg1LjM5YzAtMi4zNS0yLjk0LTUuNjktNS42OS01LjY5aC02LjY3di0yMC42MWg2My4yMWMzNi45IDAgNTYuMTQgMTIuNzYgNTYuMTQgMzguODcgMCAxNy40Ny05LjYyIDI2Ljg5LTI5LjI1IDMxLjIxdi43OWMxNC45MiAyLjk0IDIxLjU5IDkuMDMgMjYuODkgMzAuMDNsMi45NCAxMS43OGMuOTggMy41NCAzLjE0IDQuOTEgNC45MSA0LjkxaDUuMTF2MTkuODNoLTQzLjk3bC01LjY5LTM3LjNjLTEuNzctMTQuMzMtNi40OC0xOC44NC0yMC4wMi0xOC44NGgtMTAuNnYzNi4zMmgxNS4xMlYzMDhoLTY0Ljc4di0xOS44M1ptNjAuODUtNTUuMzZjMTYuODggMCAyMC44MS03Ljg1IDIwLjgxLTIwLjIycy0zLjkzLTIwLjAyLTIwLjgxLTIwLjAyaC0xMS43OHY0MC4yNHptOTcuMTMgNTUuMzZoNi42N2MyLjc1IDAgNS42OS0zLjUzIDUuNjktNS44OXYtODUuMzljMC0yLjM1LTIuOTQtNS42OS01LjY5LTUuNjloLTYuNjd2LTIwLjYxaDExMi44OHY0MC44M2gtMjEuOTlsLTMuMzQtMTguNjVoLTM3Ljg5djM0Ljk0aDE4LjI2bDEuNTctMTEuOThoMjAuMDJ2NDQuOTVoLTIwLjAybC0xLjU3LTEyLjE3aC0xOC4yNnYzOC4wOGgzOC44N2wzLjE0LTIxLjU5aDIzLjE2djQyLjk5SDk0MC42NXYtMTkuODNabTE3My4yNyAwaDcuNjZjMi43NSAwIDUuNS0zLjUzIDUuNS01Ljg5VjI1My42bC0zNi41MS01OC4xMWMtMS41Ny0yLjU1LTMuOTMtNC4zMi02LjA5LTQuMzJoLTMuOTN2LTIwLjYxaDYwLjY2djIwLjYxaC0xMy45NGwyMy41NiAzOS40NmguMzlsMTUuOS0yNi41YzQuNzEtOC4wNSAxLjk2LTEyLjk2LTYuNDgtMTIuOTZoLTQuNTJ2LTIwLjYxaDUzLjc5djIwLjYxaC0yLjc1Yy0yLjk0IDAtNS42OSAyLjM2LTcuODUgNS4zbC0zNC43NSA1Ni4xNHYyOS42NGMwIDIuMzYgMi45NCA1Ljg5IDUuNSA1Ljg5aDcuODV2MTkuODNoLTY0di0xOS44M1ptLTg1NS4xNS0yNC4xNHYtNDIuNjVjNi4yOS03LjY5IDE4LjkxLTIzLjEyIDIxLjA3LTI1LjgzLTQuNDctMTIuMDUtMTcuNzctMjEuOTgtMjIuOTYtMjUuMjIgNC4xNi0uNjMgOS45OC0xLjUxIDEzLjU1LTIuMDctOC43Ny0xMC42Mi0xMS45LTYuMTktMjUuMy0xMS40MS0uNTItLjItMS42OS0uNjItMy4wOC0uMjctNi40MyAxLjY0LTIxLjEgNS42NC0zNy42MSA3LjgxLTIuMzcuODYtMTYuMzEgOS4xNi0yNS4xNyAxNC44LjQtMi45Mi44Mi05LjUgMS40MS0xMS4zIDIuODctOC43MiA1LjA2LTE3LjQzIDUuMDYtMTcuNDMgMS4wMiAxLjE0IDIuNzggMi40IDQuNDIgNS4xNyAyLjQ2LTEzLjkzLTMuOTEtMjMuODktMy45MS0yMy44OXM0LjQ0IDEuMyA3LjcyIDQuOTZjLTIuNzItMTguMjktMjYuMTMtMzYuNzgtMzEuNTQtNTAuMDIgNi42OC0zLjY2IDkuNzEtOS4yIDE1LjEyLTEzLjk5IDQuNDYtLjc0IDYuMzYtMy4zOSA2LjgxLTQuNDFzLjczLTIuNy0uNjUtNC4wOGMuMzktMS4zIDEuMjItMy4yMy0uODYtNC4zNi0xLjA0LS41Ny0xNS40NiAyLjE0LTI3LjIyIDMuNjUtMi45OS0xLjAxLTYuNDctLjEzLTExLjk4LjcxLTIuMjUtMy40Ny01LjIxLTUuOTktMTEuNDctOC4xNCAxNi45NC0zLjY1IDI1LjE3LTExLjE3IDI5LjEyLTE3LjkyLTE1Ljk2IDEyLjMxLTQzLjEyIDEzLjMyLTU0LjE5IDcuNTktMTcuNzctOS4yLTkuNTItMjUuMzQgMi42NS0zMS4wMS0yNS4xMyAyLjU3LTIzLjQ0IDIzLjI5LTE5Ljk3IDI4LjYzLTE2LjA3LTYuNi0yNC41LTIxLjc2LTcuNzEtMzQuMTctMTIuOTQgMS41MS0xOC43MSA4LjAxLTE5LjggMTUuNjctMS44MyAxMi43NiAxMy41NiAyOC4zOCA0Mi4wMiAzMi4xMSA3LjE1Ljk0IDIxLjA3IDMuOSAyOC4xNCA4LjQ0IDEuNzMgMS4xMSAyLjczIDIuNzQuOTQgMi40MS04LjcyLTEuNTktMjAuMy41OS0yMC4zLjU5czkuODMgOC44OCAxMi40OCAxMC41OWMyLjY1IDEuNyA1LjQ2IDIuODIgOC4zOCAyLjUyLTEuNjkgMTguMzQuNzIgMzguNjcgMS4xIDQyLjU4LTUuNTUgNC42Ny0xNC41OSAxNi4xNi0xNC41OSAxNi4xNnMtMTEuODUgMy45MS0yMC42MSA0LjkxYy02Ljg5Ljc5LTI2LjI0IDEuODQtMzEuNzYgMi40Ni0xMS42NSAxLjMtMjAuODIgNC43NC0yNi4zNCA3LjQ2LTEuMjguNjMtMy41OCAxLjE3LTYuMzguMzktMTMuMzctMy43My0yMi43OC0xLjI2LTI1LjM3IDEuNDIgOS40NyAyLjQzIDE3LjQ5IDYuNTggMjAuOTQgMTAuMTItLjU2IDMtMS4zIDUuMjItLjE3IDE1LjA1IDEuNDIgMTIuMzQgNC43NCAyMi44NSA1LjI1IDI5LjE1LjUgNi4zLTQuNTEgMTcuODctMTYuMjMgMzIuMjQgNS43IDE1LjI3IDMuNDQgNDkuMjIgMi40OSA1MS4zNCA1LjI4IDEuNTIgNy45MyA3Ljc0IDcuOTIgMTIuOTJoMTkuMjRjLTMuNjUtNS4zNi0xNi4xNi05LjY0LTE2LjQyLTE3LjM4LS40OC0xNC4zNi0uMTktMTguMzQgMS4zMi0zMy44NC42OC02Ljk2IDIuMDItMTEuNjIgNi4wNS0xNy4zOSA0LjMxLTYuMTcgMTYuNTQtMTcuMDYgMjEuODQtMjQuOTQgNC41NCA5LjY0IDYuNzQgMTQuNjMgMi40IDM2LjM4IDkuMjYgOC44OSAyMS42MyAzMC44MiAyNi43MyA0NC4yNSA3LjY4Ljk0IDEwLjQxIDkuMjcgMTAuNDggMTIuOTJoMTkuMzNjLTYuMzItNi42LTEyLjMzLTcuODMtMTcuODEtMTUuMlM5My43OCAyNzkgODcuNjcgMjY2LjM0Yy0xLjg3LTMuODctOC41MS0xNS43Mi02LjcxLTIzLjEzIDEuMTEtNC41NiA3Ljc4LTE3Ljc1IDcuMTgtMzEuOS0yLjA1LTEuMjgtNS42NC0zLjEtMTIuOTYtNC4yNiA5LjI0LTIuODIgMjEuNDgtLjc5IDI4LjY1IDIuNzQgMzAuNjMuNzYgMzcuNjMtNi40MiA0NC42NC02LjczIDIuNjUgNi44IDUuNDIgMjIuNjkgNC44OSAzMC41Ni0uMjcgOC42NSAxLjA4IDEzLjE1IDIuNCAxOC40IDEuMzEgNS4yNSAxLjE5IDExLjM0LjkzIDIxLjg0cy0uNDUgMTMuNjktMS40NCAxOC4xNGM5LjU2IDMuODIgOS40OSAxMS45NSA5LjY2IDE1LjY4IDkuMjUgMCAxOS4yNi4wNCAxOS4yNi4wNC01LjI1LTYuMjEtMTUuOTYtMTEuMTctMTcuMi0yMC43NS0uNTItNC4wNC0yLjQ1LTIzLjg5LTEuMzgtMzMuNjguODgtOC4wNyAxLjg5LTEwLjcxLjYzLTE5LjQxLS4zNS00IDEuOTgtMjIuODkgMi44My0zMy43MyAyLjI4LTIuMjQgNC42OS01LjQzIDYuMzItOC43NSAxLjUgMi42MS0xLjc0IDExLjI3LTEuNzQgMTEuMjdsNyAxLjkyczIxLjM1LTI1LjQzIDIzLjQyLTI3LjEzIDUuOTMtNC44NSAxMS40OC02LjU1YzExLjc3LTMuNTkgMjIuODgtNS4xMSAyNi45Ni00LjY3IDQuNS0zLjg3IDEwLjQ0Ljc0IDExLjAxIDQuMS01LjIyIDMuMjctMTguNDYgMTMuMTgtMjIuOTEgMjUuMiAyLjE2IDIuNzEgMTQuNzggMTguMTQgMjEuMDcgMjUuODN2NDIuNjVhMy43NyAzLjc3IDAgMCAwLTIuNDQgMy41MnYuNjhjMCAxLjYxIDEuMDIgMi45OCAyLjQ0IDMuNTJ2NC42MWgtMjYuNzV2MTMuMDVoOC42MmMtLjY4LS44NS0xLjExLTEuOTEtMS4xMS0zLjA4IDAtMi43MiAyLjIxLTQuOTMgNC45My00LjkzczQuOTMgMi4yMSA0LjkzIDQuOTNjMCAuNjYtLjEzIDEuMjgtLjM3IDEuODUuODQtLjY2IDEuODgtMS4wNyAzLjA0LTEuMDcgMi43MiAwIDQuOTMgMi4yMSA0LjkzIDQuOTNzLTIuMjEgNC45My00LjkzIDQuOTNjLTEuMiAwLTIuMjgtLjQ0LTMuMTQtMS4xNi4yOC42Mi40NCAxLjMuNDQgMi4wMiAwIDIuNzItMi4yMSA0LjkzLTQuOTMgNC45M3MtNC45My0yLjIxLTQuOTMtNC45M2MwLTEuMjEuNDYtMi4zMSAxLjE4LTMuMTdoLTguNjZ2MTMuMDloMjYuNzljLjIyIDEuNzUgMS43MSAzLjEzIDMuNTIgMy4xMyAxLjk2IDAgMy41Ni0xLjYgMy41Ni0zLjU2di0zNS41NmEzLjc3IDMuNzcgMCAwIDAgMi40NC0zLjUydi0uNjhjMC0xLjYxLTEuMDItMi45OC0yLjQ0LTMuNTJaTTE1Mi41NyA3MS40OWMtMi40My4xOC01LjY4LTEuOTktNy4wNi0yLjU0IDUuNDctMi41MiAxMC4zMi0xLjM5IDEwLjMyLTEuMzlzMS4yOCAzLjU5LTMuMjUgMy45M1ptMTAyLjY1IDEzMi4zOGMtNC43NiAwLTguNjMtMy43My04LjYzLTguMzRzMy44Ni04LjM0IDguNjMtOC4zNCA4LjYzIDMuNzMgOC42MyA4LjM0LTMuODYgOC4zNC04LjYzIDguMzQiIHN0eWxlPSJmaWxsOiNmZmYiLz48L3N2Zz4=" alt="University of Surrey" width="1220" height="320"></a>
     <nav aria-label="Main navigation">
       <a href="index.html">Home</a>
       <a href="team.html">Team</a>
@@ -22,12 +147,12 @@
   </div>
 </header>
 <main class="wrap">
-  <noscript>Enable JavaScript to display the lab’s research data.</noscript>
-  <div id="messages" role="status"></div>
+  
+  <!-- The saved award list stays visible while fresh data loads. -->
   <section id="projects" aria-labelledby="pageTitle">
     <div class="projectTop">
       <h1 id="pageTitle">Projects</h1>
-      <div class="projectLinks">
+      <div class="projectLinks" role="navigation" aria-label="Project sections">
         <a href="#funded">Funded research</a>
         <a href="#compute">Compute awards</a>
       </div>
@@ -35,19 +160,161 @@
     <section id="funded" class="awardSection" aria-labelledby="fundedTitle">
       <h2 id="fundedTitle">Funded Research Projects</h2>
       <p class="awardIntro">Amounts show the full value of each award. Roles refer to Dr Anjan Dutta.</p>
-      <div id="fundedList" class="awardList"></div>
+      <div id="fundedList" class="awardList">
+        <article class="award"><details><summary><span class="awardBody"><span class="awardTitle">Monitoring Chicken Vocalisations and Behaviour for Improved Health and Productivity</span><span class="awardMeta"><span>vHive / Zoetis</span><span>Co-investigator</span></span></span><span class="awardValue"><strong>£100,000</strong><span>2026</span></span></summary><div class="awardDescription"><p>The team studies how changes in a flock’s calls and activity could help farmers recognise early signs of illness.</p><p>Led by Dr Oluwole Oni.</p><a href="https://www.surrey.ac.uk/people/oluwole-o-oni">Lead investigator’s profile</a></div></details></article>
+        <article class="award"><details><summary><span class="awardBody"><span class="awardTitle">Developing AI Models for Animal Behaviour Analysis</span><span class="awardMeta"><span>University of Surrey / The Pirbright Institute</span><span>Principal investigator</span></span></span><span class="awardValue"><strong>£15,000</strong><span>2023–2024</span></span></summary><div class="awardDescription"><p>The project explored how computer vision can help researchers identify animal behaviours in long video recordings.</p></div></details></article>
+        <article class="award"><details><summary><span class="awardBody"><span class="awardTitle">Towards a Global Risk Map of African Swine Fever</span><span class="awardMeta"><span>University of Surrey / The Pirbright Institute</span><span>Co-investigator</span></span></span><span class="awardValue"><strong>£15,000</strong><span>Awarded 2023</span></span></summary><div class="awardDescription"><p>The collaboration investigated how to map geographical differences in the risk of African swine fever.</p></div></details></article>
+        <article class="award"><details><summary><span class="awardBody"><span class="awardTitle"><strong>LOREN</strong> – Low-Shot Representation Learning</span><span class="awardMeta"><span>The Alan Turing Institute / Dstl</span><span>Principal investigator</span></span></span><span class="awardValue"><strong>£100,000</strong><span>2021</span></span></summary><div class="awardDescription"><p>LOREN explored how a model can recognise new categories by drawing on familiar ones when only a few labelled examples are available.</p></div></details></article>
+        <article class="award"><details><summary><span class="awardBody"><span class="awardTitle"><strong>SDME</strong> – Structured Deep Multimodal Embedding</span><span class="awardMeta"><span>Spanish Government / MINECO</span><span>Co-investigator</span></span></span><span class="awardValue"><strong>€27,600</strong><span>2019–2021</span></span></summary><div class="awardDescription"><p>SDME explored how models can match related information across different media, such as a photograph and its written description.</p><p>Led by Dr Luis Herranz.</p></div></details></article>
+        <article class="award"><details><summary><span class="awardBody"><span class="awardTitle"><strong>P-SPHERE</strong> – Marie Skłodowska-Curie COFUND Postdoctoral Fellowship</span><span class="awardMeta"><span>European Union / Horizon 2020</span><span>Principal investigator</span></span></span><span class="awardValue"><strong>€171,300</strong><span>Award period 2017–2020</span></span></summary><div class="awardDescription"><p>Dr Anjan Dutta held this fellowship at the Computer Vision Center in Barcelona from April 2017 to July 2019. The dates shown for the award cover the full funding period.</p></div></details></article>
+      </div>
     </section>
     <section id="compute" class="awardSection" aria-labelledby="computeTitle">
       <h2 id="computeTitle">Research Compute Awards</h2>
-      <p class="awardIntro" id="computeIntro"></p>
-      <div id="computeList" class="awardList"></div>
-      <p class="hardwareInfo" id="hardwareInfo"></p>
-      <div id="hardwareList" class="awardList"></div>
+      <p class="awardIntro" id="computeIntro">UKRI’s AI Research Resource (AIRR) awarded 170,000 NVIDIA H200 GPU hours across 6 projects led by Dr Anjan Dutta.</p>
+      <div id="computeList" class="awardList">
+        <article class="award"><details><summary><span class="awardBody"><span class="awardTitle"><strong>MatchVD</strong> – Feature Matching for Temporally Consistent and Artifact-Resilient Video Diffusion</span><span class="awardMeta"><span>UKRI AIRR</span><span>Principal investigator</span></span></span><span class="awardValue"><strong>10,000 GPU hours</strong><span>Dates to be confirmed</span></span></summary><div class="awardDescription"><p>MatchVD studies how matching visual features between frames can reduce flicker and preserve details as objects move.</p></div></details></article>
+        <article class="award"><details><summary><span class="awardBody"><span class="awardTitle"><strong>SciVid</strong> – Constrained Video Diffusion Models for Verifiable Scientific Content Generation</span><span class="awardMeta"><span>UKRI AIRR</span><span>Principal investigator</span></span></span><span class="awardValue"><strong>10,000 GPU hours</strong><span>2026</span></span></summary><div class="awardDescription"><p>SciVid investigates how to constrain video generation so that the events shown can be checked against scientific principles.</p></div></details></article>
+        <article class="award"><details><summary><span class="awardBody"><span class="awardTitle"><strong>OmniCount AI</strong> – Unified Visual Intelligence for Exact Counting and Creation</span><span class="awardMeta"><span>UKRI AIRR</span><span>Principal investigator</span></span></span><span class="awardValue"><strong>10,000 GPU hours</strong><span>2026</span></span></summary><div class="awardDescription"><p>Can a model that counts objects in a scene also generate a new image with precisely the number of objects requested?</p></div></details></article>
+        <article class="award"><details><summary><span class="awardBody"><span class="awardTitle"><strong>TrustDiff</strong> – Trustworthy and Reliable Understanding of Semantic Trajectories in Diffusion Models</span><span class="awardMeta"><span>UKRI AIRR</span><span>Principal investigator</span></span></span><span class="awardValue"><strong>120,000 GPU hours</strong><span>2026</span></span></summary><div class="awardDescription"><p>TrustDiff traces when objects and their attributes emerge as a diffusion model turns noise into an image.</p></div></details></article>
+        <article class="award"><details><summary><span class="awardBody"><span class="awardTitle"><strong>RAIGen</strong> – Rare Attribute Identification in Text-to-Image Generative Models</span><span class="awardMeta"><span>UKRI AIRR</span><span>Principal investigator</span></span></span><span class="awardValue"><strong>10,000 GPU hours</strong><span>2025–2026</span></span></summary><div class="awardDescription"><p>RAIGen identifies visual attributes that a model has learnt but rarely generates, without requiring researchers to specify those attributes in advance.</p><a href="https://vssilpa.github.io/RAIGen_webpage/">RAIGen project page</a></div></details></article>
+        <article class="award"><details><summary><span class="awardBody"><span class="awardTitle"><strong>VisAct</strong> – Vision-Language Guided Action-Controlled Video Generation</span><span class="awardMeta"><span>UKRI AIRR</span><span>Principal investigator</span></span></span><span class="awardValue"><strong>10,000 GPU hours</strong><span>2025–2026</span></span></summary><div class="awardDescription"><p>VisAct uses language and visual cues to guide the action in a generated video, such as picking up a cup or putting it down.</p></div></details></article>
+      </div>
+      <p class="hardwareInfo" id="hardwareInfo">NVIDIA supplied 2 TITAN Xp GPUs and 1 TITAN V GPU across the following hardware grants.</p>
+      <div id="hardwareList" class="awardList">
+        <article class="award"><details><summary><span class="awardBody"><span class="awardTitle"><strong>SigNet</strong> – Writer-Independent Offline Signature Verification</span><span class="awardMeta"><span>NVIDIA</span></span></span><span class="awardValue"><strong>Hardware grant</strong></span></summary><div class="awardDescription"><p>SigNet studies how to distinguish genuine signatures from forgeries for writers unseen during training.</p></div></details></article>
+        <article class="award"><details><summary><span class="awardBody"><span class="awardTitle">Zero-Shot Sketch-Based Image Retrieval</span><span class="awardMeta"><span>NVIDIA</span></span></span><span class="awardValue"><strong>Hardware grant</strong></span></summary><div class="awardDescription"><p>This work explores how a sketch can retrieve photographs of objects from categories unseen during training.</p></div></details></article>
+        <article class="award"><details><summary><span class="awardBody"><span class="awardTitle">Fine-Grained Image Retrieval</span><span class="awardMeta"><span>NVIDIA</span></span></span><span class="awardValue"><strong>Hardware grant</strong></span></summary><div class="awardDescription"><p>This project investigates how subtle visual details help a model retrieve the closest match among similar images.</p></div></details></article>
+      </div>
     </section>
-    <div id="collaborations" class="projectContact"></div>
+    <div id="collaborations" class="projectContact"><p>For enquiries about a shared research question or dataset, contact <a href="mailto:anjan.dutta@surrey.ac.uk">Dr Anjan Dutta</a>.</p></div>
   </section>
 </main>
 <footer><div class="wrap"><span>PRIME Lab · University of Surrey</span><span><a href="mailto:anjan.dutta@surrey.ac.uk">Contact</a><a href="https://github.com/prime-lab-ai">GitHub</a></span></div></footer>
 
+<script>
+"use strict";
+const byId=id=>document.getElementById(id);
+function node(tag,parent,text,cls){
+ const el=document.createElement(tag);
+ if(text)el.textContent=text;
+ if(cls)el.className=cls;
+ parent.append(el);return el;
+}
+function theme(dark){
+ document.documentElement.dataset.theme=dark?"dark":"light";
+ const label=dark?"Switch to light mode":"Switch to dark mode";
+ byId("theme").setAttribute("aria-label",label);byId("theme").title=label;
+}
+let dark=false;
+try{dark=localStorage.getItem("prime-theme")==="dark"}catch{}
+theme(dark);
+byId("theme").onclick=()=>{
+ dark=!dark;theme(dark);
+ try{localStorage.setItem("prime-theme",dark?"dark":"light")}catch{}
+};
+
+function link(parent,label,url) {
+  const a = node("a",parent,label);
+  if (/^(https?:\/\/|mailto:)/i.test(url)) a.href = url;
+  return a;
+}
+function projectSection(root,{funded, airr, hardware, equipment, contact}) {
+  const byId = id => root.querySelector("#" + id);
+  const number = value => value.toLocaleString("en-GB");
+  const roles = {"PI":"Principal investigator", "Co-I":"Co-investigator"};
+  const hours = airr.reduce((total,item) => total + item.gpuHours, 0);
+  const types = equipment.map(({count,model}) => number(count)+" "+model+(count===1?" GPU":" GPUs"));
+  const devices = types.length > 1 ? types.slice(0,-1).join(", ")+" and "+types[types.length-1] : types[0];
+  byId("computeIntro").textContent = "UKRI’s AI Research Resource (AIRR) awarded "+number(hours)+
+    " NVIDIA H200 GPU hours across "+airr.length+" projects led by Dr Anjan Dutta.";
+  byId("hardwareInfo").textContent = "NVIDIA supplied "+devices+" across the following hardware grants.";
+
+  function awardRows(id,items) {
+    const list = byId(id);
+    list.replaceChildren();
+    for (const item of items) {
+      const row = node("article",list,"","award");
+      const detail = node("details",row);
+      const summary = node("summary",detail);
+      const body = node("span",summary,"","awardBody");
+      const heading = node("span",body,"","awardTitle");
+      if (item.code) {
+        node("strong",heading,item.code);
+        heading.append(" – ");
+      }
+      heading.append(item.title);
+      const meta = node("span",body,"","awardMeta");
+      node("span",meta,item.funder);
+      if (item.role) node("span",meta,roles[item.role] || item.role);
+      const value = node("span",summary,"","awardValue");
+      if (item.amount != null) {
+        const money = item.amount.toLocaleString("en-GB",{
+          style:"currency",currency:item.currency,maximumFractionDigits:0
+        });
+        node("strong",value,money);
+      } else if (item.gpuHours != null) {
+        node("strong",value,number(item.gpuHours)+" GPU hours");
+      } else {
+        node("strong",value,"Hardware grant");
+      }
+      const date = item.period ? [item.periodLabel,item.period].filter(Boolean).join(" ") :
+        (item.gpuHours != null ? "Dates to be confirmed" : "");
+      if (date) node("span",value,date);
+      const more = node("div",detail,"","awardDescription");
+      node("p",more,item.description);
+      if (item.lead) node("p",more,"Led by "+item.lead+".");
+      if (item.url) link(more,item.linkText || "Project website",item.url);
+    }
+  }
+  awardRows("fundedList",funded);
+  awardRows("computeList",airr);
+  awardRows("hardwareList",hardware);
+  const info = byId("collaborations");
+  info.replaceChildren();
+  const para = node("p",info,contact.text);
+  link(para,contact.name,"mailto:"+contact.email);
+  para.append(".");
+}
+
+// The HTML contains a complete copy of the last verified project list.
+// Only a validated, successfully rendered catalogue replaces that copy.
+function isCatalogue(data) {
+  const text = s => typeof s === "string" && s.trim().length > 0;
+  const positive = n => Number.isFinite(n) && n > 0;
+  const rows = (items,valid) => Array.isArray(items) && items.length > 0 && items.every(item =>
+    item && text(item.title) && text(item.funder) && text(item.description) && valid(item));
+  return data &&
+    rows(data.funded, item => positive(item.amount) && /^[A-Z]{3}$/.test(item.currency)) &&
+    rows(data.airr, item => positive(item.gpuHours)) &&
+    rows(data.hardware, () => true) &&
+    Array.isArray(data.equipment) && data.equipment.length > 0 &&
+    data.equipment.every(item => item && text(item.model) && positive(item.count)) &&
+    data.contact && text(data.contact.email) && text(data.contact.name) && text(data.contact.text);
+}
+
+async function refreshAwards() {
+  if (!/^https?:$/.test(location.protocol)) return;
+  try {
+    const response = await fetch("data/projects.json?v=awards-2",{cache:"no-store"});
+    if (!response.ok) throw new Error("HTTP "+response.status);
+    const data = await response.json();
+    if (!isCatalogue(data)) throw new Error("Unexpected projects.json format");
+    const live = byId("projects");
+    const next = live.cloneNode(true);
+    projectSection(next,data);
+
+    // Leave the visitor's open panels and keyboard focus intact on slow connections.
+    if (live.contains(document.activeElement) || live.querySelector("details[open]")) return;
+    live.replaceWith(next);
+    if (location.hash === "#compute" || location.hash === "#funded") {
+      byId(location.hash.slice(1)).scrollIntoView();
+    }
+  } catch (error) {
+    console.warn("Using the built-in project list. Could not refresh data/projects.json.",error);
+  }
+}
+refreshAwards();
+</script>
 </body>
 </html>
