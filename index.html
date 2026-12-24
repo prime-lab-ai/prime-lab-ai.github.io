@@ -1,6 +1,5 @@
 <!doctype html>
-<html lang="en-GB">
-<head>
+<html lang="en-GB"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PRIME Lab · University of Surrey</title>
@@ -102,6 +101,56 @@ h2{font-size:1.55rem}.sectionHead{margin:26px 0 11px;align-items:baseline}.secti
 .paper h3{font-size:1.05rem}.member{display:block}.member .position{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline;margin:2px 0 5px}.member .years{margin:0}.member .topic{display:block}#team .intro{display:grid;grid-template-columns:88px 1fr;gap:16px}#team .intro p{margin-bottom:3px}
 }
 @media(max-width:385px){nav{gap:5px;font-size:.81rem}.sectionHead h2{font-size:1.36rem}.contact a+a:before{margin:0 6px}}
+.pubHeading,.pubTools,.scope,.pickerTitle,.pickerBottom,.listTitle,.orderControls{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.pubHeading,.pubTools,.pickerTitle,.pickerBottom,.listTitle{justify-content:space-between}
+.pubHeading h2{margin:0}
+.pubHeading{margin:32px 0 12px}
+.pubTools{margin:0 0 14px}
+.pubHeading a,.editPicks,.scope button,#picker button{font-size:.91rem}
+.editPicks,.scope button,#picker button{border:1px solid var(--line);border-radius:5px;padding:6px 12px;line-height:1.45;color:var(--accent);background:var(--paper)}
+.scope{gap:5px}
+.scope button[aria-pressed=true],.editPicks:hover,.scope button:hover,#picker button:enabled:hover{background:var(--soft);border-color:var(--accent)}
+#picker{box-sizing:border-box;width:min(1090px,95vw);max-width:none;max-height:94vh;max-height:94dvh;padding:0;border:1px solid var(--line);border-radius:14px;background:var(--paper);color:var(--text);box-shadow:0 12px 60px #16032533;overscroll-behavior:contain}
+#picker::backdrop{background:rgba(18,12,30,.54)}
+body:has(#picker[open]){overflow:hidden}
+.pickerTitle{padding:22px 26px 6px}
+.pickerTitle h2{margin:0;font-size:1.6rem}
+#picker .hint{color:var(--muted);font-size:.92rem;padding:0 26px;margin:0 0 18px}
+.pickerGrid{display:grid;grid-template-columns:1.08fr 1fr;border-block:1px solid var(--line)}
+.pickerPane{min-width:0;padding:15px 24px 0}
+.pickerPane+.pickerPane{border-left:1px solid var(--line)}
+.listTitle{min-height:38px;margin-bottom:6px}
+.listTitle h3{font-size:1rem}
+#candidateCount,#pickerStatus,.pubNote{font-size:.86rem;color:var(--muted)}
+#picker input[type=search]{width:100%;padding:8px 12px;border:1px solid var(--line);border-radius:5px;background:var(--paper);font-size:.96rem;margin:0 0 8px}
+.pickList{overflow:auto;overscroll-behavior:contain;padding:4px;margin:0 -4px;scrollbar-gutter:stable;max-height:clamp(195px,47vh,555px)}
+#chosen{max-height:clamp(248px,calc(47vh + 53px),608px)}
+.pickRow{display:flex;align-items:flex-start;gap:10px;padding:12px 6px;border-bottom:1px solid var(--line);font-size:.92rem;line-height:1.42;overflow-wrap:anywhere}
+label.pickRow{cursor:pointer}
+label.pickRow:has(input:checked),label.pickRow:hover{background:var(--soft)}
+.pickRow input{width:17px;height:17px;accent-color:var(--accent);margin:3px 0 0;flex:none}
+.pickRow strong{font-weight:550;color:var(--ink)}
+.pickRow small{display:block;font-size:.82rem;color:var(--muted);margin-top:3px}
+.pickNumber{font-size:.9rem;min-width:22px;text-align:center;font-variant-numeric:tabular-nums;color:var(--accent);font-weight:600}
+.orderControls{gap:6px;margin-top:7px}
+#picker .orderControls button,#picker #restorePicks{font-size:.82rem;padding:3px 9px}
+#picker button:disabled{opacity:.46;cursor:default}
+#picker .primary{background:var(--badge);border-color:var(--badge);color:white;font-weight:600}
+#picker .primary:enabled:hover{background:var(--badge);color:white;filter:brightness(1.12)}
+.pickerBottom{padding:16px 26px}
+#pickerStatus{flex:1 1 210px;margin:0;line-height:1.4}
+.pubNote{margin:0 0 10px}
+@media(max-width:730px){
+ .pickerGrid{grid-template-columns:1fr}
+ .pickerPane+.pickerPane{border-left:none;border-top:1px solid var(--line)}
+ .pickerPane,.pickerTitle,.pickerBottom{padding:12px 15px}
+ #picker .hint{padding:0 15px;margin-bottom:12px}
+ #picker .pickList,#picker #chosen{max-height:30vh;overscroll-behavior:auto}
+ .pickerTitle h2{font-size:1.24rem}
+ .pickerBottom{gap:8px}
+ #pickerStatus{flex-basis:100%}
+ .pubHeading h2{font-size:1.45rem}
+}
 </style>
 </head>
 <body>
@@ -121,7 +170,7 @@ h2{font-size:1.55rem}.sectionHead{margin:26px 0 11px;align-items:baseline}.secti
   <section id="home">
     <div class="intro">
       <div>
-        <a class="portraitLink" id="mobilePhoto" href="https://www.surrey.ac.uk/people/anjan-dutta" hidden></a>
+        <a class="portraitLink" id="mobilePhoto" href="https://www.surrey.ac.uk/people/anjan-dutta" hidden=""></a>
         <h1><strong>PRIME</strong> Lab</h1>
         <p class="tag">Principled Representations for Intelligent Machines</p>
         <p><a href="https://www.surrey.ac.uk/people/anjan-dutta">Dr Anjan Dutta</a> leads PRIME Lab at the <a href="https://www.surrey.ac.uk/">University of Surrey</a>. He is affiliated with the <a href="https://www.surrey.ac.uk/artificial-intelligence">Surrey Institute for People-Centred AI</a> and the <a href="https://www.surrey.ac.uk/centre-vision-speech-signal-processing">Centre for Vision, Speech and Signal Processing</a>.</p>
@@ -138,14 +187,21 @@ h2{font-size:1.55rem}.sectionHead{margin:26px 0 11px;align-items:baseline}.secti
       <li><time datetime="2026-07">Jul 2026</time><span><a href="https://vssilpa.github.io/RAIGen_webpage/">RAIGen</a>, our work on identifying rare attributes in text-to-image models, appears at ICML.</span></li>
       <li><time datetime="2026-06">Jun 2026</time><span>We released the <a href="https://arxiv.org/abs/2606.23835">ABACUS preprint</a> on counting objects in images and generating a specified number of objects.</span></li>
     </ul>
-    <ul class="news" id="past" hidden>
+    <ul class="news" id="past" hidden="">
       <li><time datetime="2025-12">Dec 2025</time><span>Our NeurIPS paper <a href="https://vssilpa.github.io/respodiff_project_page/">RespoDiff</a> examines how to reduce bias in generated images while preserving the prompt’s meaning.</span></li>
       <li><time datetime="2025-07">Jul 2025</time><span>At ICML, we explored why models sometimes <a href="https://proceedings.mlr.press/v267/chaudhuri25a.html">ignore an entire modality</a> during training.</span></li>
     </ul>
-    <div class="sectionHead"><h2>Recent publications</h2><a href="#publications">View all</a></div>
+    <div class="pubHeading" id="pubHeading">
+      <h2>Selected publications</h2>
+      <div class="scope">
+        <button class="editPicks" id="chooseHome" aria-haspopup="dialog" hidden="">Choose papers</button>
+        <a id="viewAll" href="#publications">View all</a>
+      </div>
+    </div>
+    <p id="previewNote" class="pubNote" hidden="">Preview of your selection. Use Choose papers to download an updated copy.</p>
     <div id="recent"></div>
   </section>
-  <section id="team" hidden>
+  <section id="team" hidden="">
     <h1>Team</h1>
     <div class="intro"><div id="teamPhoto"></div><div><h3><a href="https://www.surrey.ac.uk/people/anjan-dutta">Dr Anjan Dutta</a></h3><p>Senior Lecturer in Artificial Intelligence, University of Surrey</p><p>Computer Vision, Multimodal Learning and Interpretable AI</p><a href="https://sites.google.com/site/2adutta/">Personal Website</a></div></div>
     <h2>Current members</h2>
@@ -161,13 +217,20 @@ h2{font-size:1.55rem}.sectionHead{margin:26px 0 11px;align-items:baseline}.secti
     <div class="member"><a href="https://orcid.org/0000-0002-0371-9921">Deyin Liu</a><div class="position"><span class="role">Visiting Researcher</span><span class="years">2024-2026</span></div><span class="topic">Personalised text-to-video generation and temporally consistent video editing</span></div>
     <div class="copyblock" id="join"><h2>Join us</h2><p>We welcome enquiries about PhD research, internships and collaborations. Email <a href="mailto:anjan.dutta@surrey.ac.uk">anjan.dutta@surrey.ac.uk</a> with your background, a research question you would like to explore and how it relates to our work.</p></div>
   </section>
-  <section id="publications" hidden>
+  <section id="publications" hidden="">
     <h1>Publications</h1>
     <p>See <a href="https://scholar.google.com/citations?user=1aKTzmIAAAAJ">Google Scholar</a> for Anjan Dutta’s full publication record.</p>
+    <div class="pubTools">
+      <div class="scope" role="group" aria-label="Publication list">
+        <button id="allScope" aria-pressed="true">All</button>
+        <button id="chosenScope" aria-pressed="false">Selected</button>
+      </div>
+      <button class="editPicks" id="choosePublications" aria-haspopup="dialog" hidden="">Choose papers</button>
+    </div>
     <input type="search" id="search" aria-label="Search publications by title, author, venue or year" placeholder="Search by title, author, venue or year">
     <div id="matches" aria-live="polite"></div>
   </section>
-  <section id="projects" class="copyblock" hidden>
+  <section id="projects" class="copyblock" hidden="">
     <h1>Projects</h1>
     <h2>ANIMATE</h2><p>How can changes in livestock behaviour help us identify signs of ill health? ANIMATE brings machine learning and veterinary science together to study animal behaviour and diseases that can spread between animals and people.</p>
     <h2>BIOVISTA</h2><p>BIOVISTA investigates how computer vision can help researchers monitor biodiversity. We are interested in recognising species that differ only in subtle visual details and learning from the few examples available for rare species.</p>
@@ -175,7 +238,38 @@ h2{font-size:1.55rem}.sectionHead{margin:26px 0 11px;align-items:baseline}.secti
   </section>
 </main>
 <footer><div class="wrap"><span>PRIME Lab · University of Surrey</span><span><a href="mailto:anjan.dutta@surrey.ac.uk">Contact</a><a href="https://github.com/prime-lab-ai">GitHub</a></span></div></footer>
+<dialog id="picker" aria-labelledby="pickerHeading" aria-describedby="pickerHint">
+  <div class="pickerTitle">
+    <h2 id="pickerHeading">Choose homepage publications</h2>
+    <button id="closePicker">Close</button>
+  </div>
+  <p id="pickerHint" class="hint">Tick papers to feature them, then set their order. Download the updated page to keep your choices. The full publication list stays intact.</p>
+  <div class="pickerGrid">
+    <div class="pickerPane">
+      <div class="listTitle"><h3>All publications</h3><span id="candidateCount" aria-live="polite"></span></div>
+      <input type="search" id="findPaper" placeholder="Search titles, authors, venues or years" aria-label="Search available publications" autofocus="">
+      <div id="candidates" class="pickList"></div>
+    </div>
+    <div class="pickerPane">
+      <div class="listTitle"><h3 id="chosenHeading">Homepage order</h3><button id="restorePicks">Reset to file</button></div>
+      <div id="chosen" class="pickList" role="list" aria-labelledby="chosenHeading"></div>
+    </div>
+  </div>
+  <div class="pickerBottom">
+    <p id="pickerStatus" role="status"></p>
+    <button id="previewPicks">Preview homepage</button>
+    <button id="saveBib">Download BibTeX</button>
+    <button class="primary" id="savePage">Download index.html</button>
+  </div>
+</dialog>
 <script>
+// Set these keys in display order, or use the editor when opening this file locally.
+// The downloaded index opens on Home. Open it locally to edit the selection again.
+const startInEditor = false;
+const selectedKeys = ["banerjee2026circuit","mondal2026abacus","sreelatha2026raigen","liu2026scene"];
+const canEdit = startInEditor || location.protocol === "file:";
+// Take the snapshot before any generated content, theme or local preview is applied.
+const cleanSource = canEdit ? "<!doctype html>\n"+document.documentElement.outerHTML : "";
 // Add new papers at the top. Use "and" between author names for BibTeX.
 const papers = [
   {
@@ -491,6 +585,18 @@ function node(tag,parent,text,cls){
 function publicationVenue(p){
  return venues[p.venue]+(p.workshop?" ("+p.workshop+")":"");
 }
+function bibEntry(p){
+ const venue=publicationVenue(p);
+ const url=p.url||"https://arxiv.org/abs/"+p.arxiv;
+ return ["@"+(p.journal?"article":"inproceedings")+"{"+p.key+",",
+   "  title = {{"+p.title.replaceAll("&","\\&")+"}},",
+   "  author = {"+p.authors.replace("Silpa Vadakkeeveetil Sreelatha","Vadakkeeveetil Sreelatha, Silpa")+"},",
+   "  "+(p.journal?"journal":"booktitle")+" = {"+venue+"},",
+   ...(p.location?["  address = {"+p.location+"},"]:[]),
+   ...(p.month?["  month = {"+p.month+"},"]:[]),
+   ...(p.forthcoming?["  note = {Forthcoming},"]:[]),
+   "  year = {"+p.year+"},","  url = {"+url+"}","}"].join("\n");
+}
 function showPapers(container,list){
  container.replaceChildren();
  if(!list.length)node("p",container,"No papers found. Try a different author, title or year.");
@@ -524,14 +630,7 @@ function showPapers(container,list){
   const panel=node("div",body,"","bib");
   panel.id=container.id+"-"+p.key;panel.hidden=true;
   toggle.setAttribute("aria-controls",panel.id);
-  const bib=["@"+(p.journal?"article":"inproceedings")+"{"+p.key+",",
-   "  title = {{"+p.title.replaceAll("&","\\&")+"}},",
-   "  author = {"+p.authors.replace("Silpa Vadakkeeveetil Sreelatha","Vadakkeeveetil Sreelatha, Silpa")+"},",
-   "  "+(p.journal?"journal":"booktitle")+" = {"+venue+"},",
-   ...(p.location?["  address = {"+p.location+"},"]:[]),
-   ...(p.month?["  month = {"+p.month+"},"]:[]),
-   ...(p.forthcoming?["  note = {Forthcoming},"]:[]),
-   "  year = {"+p.year+"},","  url = {"+url+"}","}"].join("\n");
+  const bib=bibEntry(p);
   const pre=node("pre",panel,bib);
   const copy=node("button",panel,"Copy BibTeX","copy");
   copy.onclick=async()=>{
@@ -542,19 +641,155 @@ function showPapers(container,list){
   toggle.onclick=()=>{panel.hidden=!panel.hidden;toggle.setAttribute("aria-expanded",String(!panel.hidden));};
  }
 }
-showPapers(byId("recent"),papers.slice(0,3));
+const paperIndex=new Map(papers.map(p=>[p.key,p]));
+const initialKeys=[...new Set(selectedKeys)].filter(key=>paperIndex.has(key));
+let activeKeys=initialKeys.slice();
+let draft=activeKeys.slice();
+let selectedOnly=false;
+const books=keys=>keys.map(key=>paperIndex.get(key));
 function searchable(text){
  return text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
 }
-function filterPapers(){
- const terms=searchable(byId("search").value).trim().split(/\s+/);
- showPapers(byId("matches"),papers.filter(p=>{
+function searchList(list,query){
+ const terms=searchable(query).trim().split(/\s+/);
+ return list.filter(p=>{
   const record=searchable([p.title,p.authors,p.year,p.venue,publicationVenue(p),p.location,p.details].join(" "));
-  return terms.every(t=>record.includes(t));
- }));
+  return terms.every(term=>record.includes(term));
+ });
 }
+function filterPapers(){
+ const list=selectedOnly?books(activeKeys):papers;
+ showPapers(byId("matches"),searchList(list,byId("search").value));
+ byId("allScope").setAttribute("aria-pressed",String(!selectedOnly));
+ byId("chosenScope").setAttribute("aria-pressed",String(selectedOnly));
+}
+function renderSelection(){
+ byId("recent").hidden=byId("pubHeading").hidden=!activeKeys.length;
+ if(activeKeys.length)showPapers(byId("recent"),books(activeKeys));
+ byId("chosenScope").hidden=!activeKeys.length;
+ byId("allScope").textContent="All ("+papers.length+")";
+ byId("chosenScope").textContent="Selected ("+activeKeys.length+")";
+ if(!activeKeys.length)selectedOnly=false;
+ filterPapers();
+}
+byId("allScope").onclick=()=>{selectedOnly=false;filterPapers();};
+byId("chosenScope").onclick=()=>{selectedOnly=true;filterPapers();};
+byId("viewAll").onclick=()=>{selectedOnly=false;byId("search").value="";filterPapers();};
 byId("search").oninput=filterPapers;
-filterPapers();
+renderSelection();
+
+function selectionSource(source,keys){
+ // Replace only the two settings. Keep the original paper data and source formatting.
+ const safeKeys=JSON.stringify(keys).replaceAll("<","\\u003c");
+ const pattern=/^const selectedKeys = \[.*\];$/m;
+ if(!pattern.test(source))throw new Error("Selection settings missing");
+ return source.replace(pattern,()=>"const selectedKeys = "+safeKeys+";")
+  .replace(/^const startInEditor = true;$/m,"const startInEditor = false;");
+}
+function downloadFile(name,type,content){
+ const anchor=document.createElement("a");
+ const url=URL.createObjectURL(new Blob([content],{type:type+";charset=utf-8"}));
+ anchor.href=url;anchor.download=name;
+ document.body.append(anchor);anchor.click();anchor.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+function setUpEditor(){
+ const picker=byId("picker"),query=byId("findPaper"),candidates=byId("candidates"),chosen=byId("chosen");
+ const status=byId("pickerStatus");
+ function drawOptions(){
+  const matches=searchList(papers,query.value);
+  byId("candidateCount").textContent=matches.length+" of "+papers.length;
+  candidates.replaceChildren();
+  if(!matches.length)node("p",candidates,"No matches. Try a different name or title.");
+  for(const p of matches){
+   const label=node("label",candidates,"","pickRow");
+   const check=node("input",label);
+   check.type="checkbox";check.value=p.key;check.checked=draft.includes(p.key);
+   const info=node("span",label);
+   node("strong",info,p.title);
+   node("small",info,p.venue+" · "+p.year+" · "+p.authors.split(" and ")[0]+" et al.");
+   check.onchange=()=>{
+    draft=draft.filter(key=>key!==p.key);
+    if(check.checked)draft.push(p.key);
+    drawOrder();
+    if(check.checked)chosen.scrollTop=chosen.scrollHeight;
+   };
+  }
+  candidates.scrollTop=0;
+ }
+ function drawOrder(){
+  chosen.replaceChildren();
+  byId("chosenHeading").textContent="Homepage order ("+draft.length+")";
+  for(const id of ["previewPicks","savePage","saveBib"])byId(id).disabled=!draft.length;
+  byId("restorePicks").disabled=JSON.stringify(draft)===JSON.stringify(initialKeys);
+  status.textContent=draft.length?"Changes stay in this tab until you download the page.":"Select at least one paper.";
+  if(!draft.length)node("p",chosen,"Tick a paper to add it here.");
+  books(draft).forEach((p,i)=>{
+   const row=node("div",chosen,"","pickRow");
+   row.setAttribute("role","listitem");
+   node("span",row,String(i+1),"pickNumber");
+   const info=node("div",row);
+   node("strong",info,p.title);
+   node("small",info,p.venue+" · "+p.year);
+   const controls=node("div",info,"","orderControls");
+   for(const [label,offset] of [["↑ Up",-1],["↓ Down",1],["Remove",0]]){
+    const button=node("button",controls,label);
+    button.setAttribute("aria-label",(offset===0?"Remove ":offset===-1?"Move up ":"Move down ")+p.title);
+    const next=i+offset;
+    button.disabled=next<0||next>=draft.length;
+    button.onclick=()=>{
+     if(offset)[draft[i],draft[next]]=[draft[next],draft[i]];
+     else{
+      draft.splice(i,1);
+      for(const box of candidates.querySelectorAll("input"))if(box.value===p.key)box.checked=false;
+     }
+     drawOrder();
+     const target=chosen.children[Math.min(next,draft.length-1)];
+     if(!target){query.focus();return;}
+     const buttons=target.querySelectorAll("button");
+     const preferred=buttons[offset===-1?0:offset===1?1:2];
+     (preferred.disabled?target.querySelector("button:enabled"):preferred).focus();
+     status.textContent=offset?"Moved to position "+(next+1)+".":"Removed from the selection.";
+    };
+   }
+  });
+ }
+ function openPicker(){
+  query.value="";
+  drawOptions();drawOrder();
+  picker.showModal();query.focus();
+ }
+ for(const id of ["chooseHome","choosePublications"]){
+  byId(id).hidden=false;
+  byId(id).onclick=openPicker;
+ }
+ query.oninput=drawOptions;
+ byId("restorePicks").onclick=()=>{draft=initialKeys.slice();drawOptions();drawOrder();};
+ byId("closePicker").onclick=()=>picker.close();
+ function applyDraft(){
+  activeKeys=draft.slice();renderSelection();
+  byId("previewNote").hidden=JSON.stringify(activeKeys)===JSON.stringify(initialKeys);
+ }
+ byId("previewPicks").onclick=()=>{
+  applyDraft();picker.close();
+  if(location.hash!=="#home")history.replaceState(null,"","#home");
+  navigate();byId("pubHeading").scrollIntoView({block:"start"});
+ };
+ byId("saveBib").onclick=()=>{
+  downloadFile("selected-publications.bib","text/plain",books(draft).map(p=>bibEntry(p)).join("\n\n")+"\n");
+  status.textContent="BibTeX download requested for "+draft.length+" papers.";
+ };
+ byId("savePage").onclick=()=>{
+  try{
+   const source=selectionSource(cleanSource,draft);
+   downloadFile("index.html","text/html",source);
+   applyDraft();
+   status.textContent="Download requested. Open the new index.html to check your homepage.";
+  }catch{status.textContent="Could not create the download. Open the original file in a browser and try again.";}
+ };
+ if(startInEditor && !location.hash)openPicker();
+}
+
 byId("more").onclick=()=>{
  const earlier=byId("past");earlier.hidden=!earlier.hidden;
  byId("more").textContent=earlier.hidden?"Show earlier news":"Show less";
@@ -595,6 +830,5 @@ function navigate(event){
 }
 window.addEventListener("hashchange",navigate);
 navigate();
-</script>
-</body>
-</html>
+if(canEdit)setUpEditor();
+</script></body></html>
