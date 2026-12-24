@@ -71,7 +71,9 @@ pre{font-size:.89rem;white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 12px
 #search::placeholder{color:var(--muted)}
 #team .intro{grid-template-columns:125px 1fr;gap:28px}
 .member{border-top:1px solid var(--line);padding:15px 0;display:grid;grid-template-columns:270px 1fr;gap:18px}
-.member a{font-weight:550}
+.member a{font-weight:550;align-self:start;justify-self:start}
+.paperDetails{color:var(--muted);font-size:.875rem;line-height:1.45;margin:4px 0 0}
+.paperStatus{font-size:.85rem;color:var(--accent);font-weight:600}
 .copyblock{max-width:850px}
 .copyblock h2,#team h2{font-size:1.45rem}
 footer{border-top:1px solid var(--line);font-size:.9rem;color:var(--muted)}
@@ -137,16 +139,23 @@ h2{font-size:1.55rem}.sectionHead{margin:26px 0 11px;align-items:baseline}.secti
   <section id="team" hidden>
     <h1>Team</h1>
     <div class="intro"><div id="teamPhoto"></div><div><h3><a href="https://www.surrey.ac.uk/people/anjan-dutta">Dr Anjan Dutta</a></h3><p>Lab lead and Senior Lecturer in Artificial Intelligence, University of Surrey</p><a href="https://sites.google.com/site/2adutta/">Personal website</a></div></div>
-    <h2>Researchers and alumni</h2>
+    <h2>Current students</h2>
+    <div class="member"><a href="https://vssilpa.github.io/">Silpa Vadakkeeveetil Sreelatha</a><span>Fairness and responsible image generation</span></div>
     <div class="member"><a href="https://ayanban011.github.io/">Ayan Banerjee</a><span>Mechanistic interpretability and generalisation</span></div>
+    <div class="member"><a href="https://www.surrey.ac.uk/people/alex-mcdermott">Alex McDermott</a><span>Inclusive representation in AI-generated images</span></div>
+    <div class="member"><a href="https://www.surrey.ac.uk/people/heng-rao">Heng (Helen) Rao</a><span>Postgraduate research in artificial intelligence</span></div>
+    <div class="member"><a href="https://www.surrey.ac.uk/people/chaitat-utintu">Chaitat Utintu</a><span>Image and video generation and sketch-based applications</span></div>
+    <h2>Visiting researcher</h2>
+    <div class="member"><a href="https://orcid.org/0000-0002-0371-9921">Deyin Liu</a><span>Video editing and controllable human animation</span></div>
+    <h2>Alumni</h2>
+    <div class="member"><a href="https://github.com/FaisalAlamri0">Faisal Alamri</a><span>Attention mechanisms for zero-shot learning</span></div>
     <div class="member"><a href="https://sites.google.com/view/abhrachaudhuri/">Abhra Chaudhuri</a><span>Multimodal learning and fine-grained recognition</span></div>
     <div class="member"><a href="https://mondalanindya.github.io/">Anindya Mondal</a><span>Object counting and generative models</span></div>
-    <div class="member"><a href="https://vssilpa.github.io/">Silpa Vadakkeeveetil Sreelatha</a><span>Fairness and responsible image generation</span></div>
     <div class="copyblock" id="join"><h2>Join us</h2><p>We welcome enquiries about PhD research, internships and collaborations. Email <a href="mailto:anjan.dutta@surrey.ac.uk">anjan.dutta@surrey.ac.uk</a> with your background, a research question you would like to explore and how it relates to our work.</p></div>
   </section>
   <section id="publications" hidden>
     <h1>Publications</h1>
-    <p>Selected papers from the group. See <a href="https://scholar.google.com/citations?user=1aKTzmIAAAAJ">Google Scholar</a> for Anjan Dutta’s full publication record.</p>
+    <p>See <a href="https://scholar.google.com/citations?user=1aKTzmIAAAAJ">Google Scholar</a> for Anjan Dutta’s full publication record.</p>
     <input type="search" id="search" aria-label="Search publications by title, author, venue or year" placeholder="Search by title, author, venue or year">
     <div id="matches" aria-live="polite"></div>
   </section>
@@ -161,39 +170,309 @@ h2{font-size:1.55rem}.sectionHead{margin:26px 0 11px;align-items:baseline}.secti
 <script>
 // Add new papers at the top. Use "and" between author names for BibTeX.
 const papers = [
- {key:"banerjee2026circuit",year:2026,venue:"NeurIPS",
- title:"Can Circuit Alignment Predict OOD Generalization?",
- authors:"Ayan Banerjee and Abhra Chaudhuri and Josep Lladós and Umapada Pal and Anjan Dutta",
- arxiv:"2609.31996",project:"https://ayanban011.github.io/cas.html",code:"https://github.com/ayanban011/ACE"},
- {key:"liu2026scene",year:2026,venue:"ECCV",
- title:"3D Scene-Adaptive Trajectory-Controllable Human Image Animation with Camera Movement",
- authors:"Deyin Liu and Jicheng Xu and Lin Yuanbo Wu and Xiaowei Zhao and Xiatian Zhu and Zhe Jin and Anjan Dutta",
- arxiv:"2606.30514",project:"https://robinhood256100.github.io/web-disp/",code:"https://github.com/robinhood256100/stc"},
- {key:"sreelatha2026raigen",year:2026,venue:"ICML",
- title:"RAIGen: Rare Attribute Identification in Text-to-Image Generative Models",
- authors:"Silpa Vadakkeeveetil Sreelatha and Dan Wang and Serge Belongie and Muhammad Awais and Anjan Dutta",
- arxiv:"2602.06806",url:"https://proceedings.mlr.press/v306/vadakkeeveetil-sreelatha26a.html",project:"https://vssilpa.github.io/RAIGen_webpage/",code:"https://github.com/VSSILPA/RAIGen"},
- {key:"mondal2026abacus",year:2026,venue:"TOG",journal:true,
- title:"ABACUS: Adapting Unified Foundation Model for Bridging Image Count Understanding and Generation",
- authors:"Anindya Mondal and Sauradip Nag and Anjan Dutta",arxiv:"2606.23835"},
- {key:"sreelatha2025respodiff",year:2025,venue:"NeurIPS",
- title:"RespoDiff: Dual-Module Bottleneck Transformation for Responsible & Faithful T2I Generation",
- authors:"Silpa Vadakkeeveetil Sreelatha and Sauradip Nag and Muhammad Awais and Serge Belongie and Anjan Dutta",
- arxiv:"2509.15257",url:"https://proceedings.neurips.cc/paper_files/paper/2025/hash/3cb4afdb1f00d8c15cfdcd134eb8bfd6-Abstract-Conference.html",project:"https://vssilpa.github.io/respodiff_project_page/",code:"https://github.com/VSSILPA/respodiff"},
- {key:"chaudhuri2025collapse",year:2025,venue:"ICML",
- title:"A Closer Look at Multimodal Representation Collapse",
- authors:"Abhra Chaudhuri and Anjan Dutta and Tu Bui and Serban Georgescu",
- arxiv:"2505.22483",url:"https://proceedings.mlr.press/v267/chaudhuri25a.html",project:"https://abhrac.github.io/mmcollapse/"},
- {key:"sreelatha2024denetdm",year:2024,venue:"NeurIPS",
- title:"DeNetDM: Debiasing by Network Depth Modulation",
- authors:"Silpa Vadakkeeveetil Sreelatha and Adarsh Kappiyath and Abhra Chaudhuri and Anjan Dutta",
- arxiv:"2403.19863",url:"https://proceedings.nips.cc/paper_files/paper/2024/hash/b40d5797756800c97f3d525c2e4c8357-Abstract-Conference.html",project:"https://vssilpa.github.io/denetdm/",code:"https://github.com/kadarsh22/DeNetDM"},
- {key:"chaudhuri2024proxies",year:2024,venue:"TPAMI",journal:true,
- title:"Relational Proxies: Fine-Grained Relationships as Zero-Shot Discriminators",
- authors:"Abhra Chaudhuri and Massimiliano Mancini and Zeynep Akata and Anjan Dutta",
- url:"https://doi.org/10.1109/TPAMI.2024.3408913"}
+  {
+    "key": "wasi2027radi3n",
+    "year": 2027,
+    "venue": "WACV",
+    "title": "RADI3N: GeometRic ImAge EDiting via ParametrIc 3D CoNtrol",
+    "authors": "Abdul Wasi and Akhil V S S Gorugantu and Mahesh Bhosale and Anjan Dutta and Junsong Yuan and Sauradip Nag and David Doermann",
+    "arxiv": "2610.40973",
+    "location": "Florida, USA",
+    "forthcoming": true
+  },
+  {
+    "key": "mondal2026countloop",
+    "year": 2026,
+    "venue": "TMLR",
+    "journal": true,
+    "title": "CountLoop: Training-Free High-Instance Image Generation via Iterative Agent Guidance",
+    "authors": "Anindya Mondal and Sauradip Nag and Ayan Banerjee and Josep Lladós and Xiatian Zhu and Anjan Dutta",
+    "arxiv": "2508.16644"
+  },
+  {
+    "key": "mondal2026abacus",
+    "year": 2026,
+    "venue": "ACM TOG",
+    "journal": true,
+    "title": "ABACUS: Adapting Unified Foundation Model for Bridging Image Count Understanding and Generation",
+    "authors": "Anindya Mondal and Sauradip Nag and Anjan Dutta",
+    "arxiv": "2606.23835",
+    "details": "2025 impact factor 13.0 · Computer Science, Software Engineering · Q1"
+  },
+  {
+    "key": "liu2026consistency",
+    "year": 2026,
+    "venue": "PR",
+    "title": "Beyond Consistency: Preserving Temporal Structure in Zero-Shot Video Editing",
+    "authors": "Deyin Liu and Yisheng Ding and Zhe Jin and Xiatian Zhu and Anjan Dutta and Lin Wu",
+    "arxiv": "2606.08780",
+    "url": "https://doi.org/10.1016/j.patcog.2026.114081",
+    "journal": true,
+    "details": "2025 impact factor 9.1 · Computer Science, Artificial Intelligence · Q1"
+  },
+  {
+    "key": "banerjee2026circuit",
+    "year": 2026,
+    "venue": "NeurIPS",
+    "title": "Can Circuit Alignment Predict OOD Generalization?",
+    "authors": "Ayan Banerjee and Abhra Chaudhuri and Josep Lladós and Umapada Pal and Anjan Dutta",
+    "arxiv": "2609.31996",
+    "project": "https://ayanban011.github.io/cas.html",
+    "code": "https://github.com/ayanban011/ACE",
+    "location": "Sydney, Australia",
+    "details": "Acceptance rate 25.7%"
+  },
+  {
+    "key": "liu2026scene",
+    "year": 2026,
+    "venue": "ECCV",
+    "title": "3D Scene-Adaptive Trajectory-Controllable Human Image Animation with Camera Movement",
+    "authors": "Deyin Liu and Jicheng Xu and Lin Yuanbo Wu and Xiaowei Zhao and Xiatian Zhu and Zhe Jin and Anjan Dutta",
+    "arxiv": "2606.30514",
+    "project": "https://robinhood256100.github.io/web-disp/",
+    "code": "https://github.com/robinhood256100/stc",
+    "location": "Malmö, Sweden",
+    "details": "Acceptance rate 27.5%"
+  },
+  {
+    "key": "sreelatha2026raigen",
+    "year": 2026,
+    "venue": "ICML",
+    "title": "RAIGen: Rare Attribute Identification in Text-to-Image Generative Models",
+    "authors": "Silpa Vadakkeeveetil Sreelatha and Dan Wang and Serge Belongie and Muhammad Awais and Anjan Dutta",
+    "arxiv": "2602.06806",
+    "url": "https://proceedings.mlr.press/v306/vadakkeeveetil-sreelatha26a.html",
+    "project": "https://vssilpa.github.io/RAIGen_webpage/",
+    "code": "https://github.com/VSSILPA/RAIGen",
+    "location": "Seoul, South Korea",
+    "details": "Acceptance rate 26.6%"
+  },
+  {
+    "key": "banerjee2026craftsvg",
+    "year": 2026,
+    "venue": "WACV",
+    "title": "CraftSVG: Multi-Object Text-to-SVG Synthesis via Layout Guided Diffusion",
+    "authors": "Ayan Banerjee and Nityanand Mathur and Josep Lladós and Umapada Pal and Anjan Dutta",
+    "arxiv": "2404.00412",
+    "location": "Tucson, USA",
+    "details": "Round 1 acceptance rate 6.4%"
+  },
+  {
+    "key": "sreelatha2025respodiff",
+    "year": 2025,
+    "venue": "NeurIPS",
+    "title": "RespoDiff: Dual-Module Bottleneck Transformation for Responsible & Faithful T2I Generation",
+    "authors": "Silpa Vadakkeeveetil Sreelatha and Sauradip Nag and Muhammad Awais and Serge Belongie and Anjan Dutta",
+    "arxiv": "2509.15257",
+    "url": "https://proceedings.neurips.cc/paper_files/paper/2025/hash/3cb4afdb1f00d8c15cfdcd134eb8bfd6-Abstract-Conference.html",
+    "project": "https://vssilpa.github.io/respodiff_project_page/",
+    "code": "https://github.com/VSSILPA/respodiff",
+    "location": "San Diego, USA",
+    "details": "Acceptance rate 24.5%"
+  },
+  {
+    "key": "chaudhuri2025collapse",
+    "year": 2025,
+    "venue": "ICML",
+    "title": "A Closer Look at Multimodal Representation Collapse",
+    "authors": "Abhra Chaudhuri and Anjan Dutta and Tu Bui and Serban Georgescu",
+    "arxiv": "2505.22483",
+    "url": "https://proceedings.mlr.press/v267/chaudhuri25a.html",
+    "project": "https://abhrac.github.io/mmcollapse/",
+    "location": "Vancouver, Canada",
+    "details": "Acceptance rate 26.9% · Spotlight poster 2.6%"
+  },
+  {
+    "key": "mathur2025clipdraw",
+    "year": 2025,
+    "venue": "CVPRW",
+    "title": "CLIPDraw++: Text-to-Sketch Synthesis with Simple Primitives",
+    "authors": "Nityanand Mathur and Shyam Marjit and Abhra Chaudhuri and Anjan Dutta",
+    "stars": [
+      0,
+      1
+    ],
+    "arxiv": "2312.02345",
+    "location": "Nashville, USA"
+  },
+  {
+    "key": "mondal2025omnicount",
+    "year": 2025,
+    "venue": "AAAI",
+    "title": "OmniCount: Multi-label Object Counting with Semantic-Geometric Priors",
+    "authors": "Anindya Mondal and Sauradip Nag and Xiatian Zhu and Anjan Dutta",
+    "stars": [
+      0,
+      1
+    ],
+    "arxiv": "2403.05435",
+    "location": "Philadelphia, USA",
+    "details": "Acceptance rate 23.4%"
+  },
+  {
+    "key": "chaudhuri2024proxies",
+    "year": 2024,
+    "venue": "TPAMI",
+    "journal": true,
+    "title": "Relational Proxies: Fine-Grained Relationships as Zero-Shot Discriminators",
+    "authors": "Abhra Chaudhuri and Massimiliano Mancini and Zeynep Akata and Anjan Dutta",
+    "url": "https://doi.org/10.1109/TPAMI.2024.3408913",
+    "details": "2024 impact factor 18.6 · Computer Science, Artificial Intelligence · Q1"
+  },
+  {
+    "key": "sreelatha2024denetdm",
+    "year": 2024,
+    "venue": "NeurIPS",
+    "title": "DeNetDM: Debiasing by Network Depth Modulation",
+    "authors": "Silpa Vadakkeeveetil Sreelatha and Adarsh Kappiyath and Abhra Chaudhuri and Anjan Dutta",
+    "arxiv": "2403.19863",
+    "url": "https://proceedings.nips.cc/paper_files/paper/2024/hash/b40d5797756800c97f3d525c2e4c8357-Abstract-Conference.html",
+    "project": "https://vssilpa.github.io/denetdm/",
+    "code": "https://github.com/kadarsh22/DeNetDM",
+    "location": "Vancouver, Canada",
+    "details": "Acceptance rate 25.8%",
+    "stars": [
+      0,
+      1
+    ]
+  },
+  {
+    "key": "chaudhuri2024invariances",
+    "year": 2024,
+    "venue": "ICLR",
+    "title": "Learning Conditional Invariances through Non-Commutativity",
+    "authors": "Abhra Chaudhuri and Serban Georgescu and Anjan Dutta",
+    "url": "https://openreview.net/forum?id=tUVG9nGzgE",
+    "location": "Vienna, Austria",
+    "details": "Acceptance rate 31.0%"
+  },
+  {
+    "key": "alamri2023mechanisms",
+    "year": 2023,
+    "venue": "NEUCOM",
+    "title": "Implicit and Explicit Attention Mechanisms For Zero-Shot Learning",
+    "authors": "Faisal Alamri and Anjan Dutta",
+    "url": "https://doi.org/10.1016/j.neucom.2023.03.009",
+    "journal": true,
+    "details": "2023 impact factor 5.5 · Computer Science, Artificial Intelligence · Q2"
+  },
+  {
+    "key": "chaudhuri2023transitivity",
+    "year": 2023,
+    "venue": "NeurIPS",
+    "title": "Transitivity Recovering Decompositions: Interpretable and Robust Fine-Grained Relationships",
+    "authors": "Abhra Chaudhuri and Massimiliano Mancini and Zeynep Akata and Anjan Dutta",
+    "arxiv": "2310.15999",
+    "location": "New Orleans, USA",
+    "details": "Acceptance rate 26.1%"
+  },
+  {
+    "key": "mondal2023msqnet",
+    "year": 2023,
+    "venue": "ICCVW",
+    "workshop": "NIVT",
+    "title": "MSQNet: Actor-agnostic Action Recognition with Multi-modal Query",
+    "authors": "Anindya Mondal and Sauradip Nag and Joaquin M Prada and Xiatian Zhu and Anjan Dutta",
+    "stars": [
+      0,
+      1,
+      4
+    ],
+    "arxiv": "2307.10763",
+    "location": "Paris, France"
+  },
+  {
+    "key": "chaudhuri2023datafree",
+    "year": 2023,
+    "venue": "CVPR",
+    "title": "Data-Free Sketch-Based Image Retrieval",
+    "authors": "Abhra Chaudhuri and Ayan Kumar Bhunia and Yi-Zhe Song and Anjan Dutta",
+    "arxiv": "2303.07775",
+    "month": "June",
+    "location": "Vancouver, Canada",
+    "details": "Acceptance rate 25.8%"
+  },
+  {
+    "key": "chaudhuri2022fusion",
+    "year": 2022,
+    "venue": "BMVC",
+    "title": "Cross-Modal Fusion Distillation for Fine-Grained Sketch-Based Image Retrieval",
+    "authors": "Abhra Chaudhuri and Massimiliano Mancini and Yanbei Chen and Zeynep Akata and Anjan Dutta",
+    "arxiv": "2210.10486",
+    "location": "London, UK",
+    "details": "Acceptance rate 38%"
+  },
+  {
+    "key": "chaudhuri2022proxies",
+    "year": 2022,
+    "venue": "NeurIPS",
+    "title": "Relational Proxies: Emergent Relationships as Fine-Grained Discriminators",
+    "authors": "Abhra Chaudhuri and Massimiliano Mancini and Zeynep Akata and Anjan Dutta",
+    "arxiv": "2210.02149",
+    "location": "New Orleans, USA",
+    "details": "Acceptance rate 25.6% · Spotlight"
+  },
+  {
+    "key": "alaniz2022primitives",
+    "year": 2022,
+    "venue": "ECCV",
+    "title": "Abstracting Sketches through Simple Primitives",
+    "authors": "Stephan Alaniz and Massimiliano Mancini and Anjan Dutta and Diego Marcos and Zeynep Akata",
+    "arxiv": "2207.13543",
+    "location": "Tel Aviv, Israel",
+    "details": "Acceptance rate 28.0%"
+  },
+  {
+    "key": "alamri2021attention",
+    "year": 2021,
+    "venue": "GCPR",
+    "title": "Implicit and Explicit Attention for Zero-Shot Learning",
+    "authors": "Faisal Alamri and Anjan Dutta",
+    "arxiv": "2110.00860",
+    "location": "Bonn, Germany"
+  },
+  {
+    "key": "dutta2021concurrent",
+    "year": 2021,
+    "venue": "ICCVW",
+    "workshop": "DeepMTL",
+    "title": "Concurrent Discrimination and Alignment for Self-Supervised Feature Learning",
+    "authors": "Anjan Dutta and Massimiliano Mancini and Zeynep Akata",
+    "arxiv": "2108.08562",
+    "location": "Virtual",
+    "month": "October"
+  },
+  {
+    "key": "alamri2021multihead",
+    "year": 2021,
+    "venue": "IMVIP",
+    "title": "Multi-Head Self-Attention via Vision Transformer for Zero-Shot Learning",
+    "authors": "Faisal Alamri and Anjan Dutta",
+    "arxiv": "2108.00045",
+    "location": "Dublin, Ireland",
+    "month": "September",
+    "code": "https://github.com/FaisalAlamri0/ViT-ZSL"
+  }
 ];
-const venues={NeurIPS:"Advances in Neural Information Processing Systems",ECCV:"European Conference on Computer Vision",ICML:"International Conference on Machine Learning",TOG:"ACM Transactions on Graphics",TPAMI:"IEEE Transactions on Pattern Analysis and Machine Intelligence"};
+const venues = {
+  "TMLR": "Transactions on Machine Learning Research",
+  "ACM TOG": "ACM Transactions on Graphics",
+  "PR": "Pattern Recognition",
+  "TPAMI": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+  "NEUCOM": "Neurocomputing",
+  "WACV": "Winter Conference on Applications of Computer Vision",
+  "NeurIPS": "Advances in Neural Information Processing Systems",
+  "ECCV": "European Conference on Computer Vision",
+  "ICML": "International Conference on Machine Learning",
+  "CVPRW": "Conference on Computer Vision and Pattern Recognition Workshops (CVEU)",
+  "AAAI": "AAAI Conference on Artificial Intelligence",
+  "ICLR": "International Conference on Learning Representations",
+  "ICCVW": "International Conference on Computer Vision Workshops",
+  "CVPR": "IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+  "BMVC": "British Machine Vision Conference",
+  "GCPR": "German Conference on Pattern Recognition",
+  "IMVIP": "Irish Machine Vision and Image Processing Conference"
+};
 const byId=id=>document.getElementById(id);
 function node(tag,parent,text,cls){
  const el=document.createElement(tag);
@@ -201,28 +480,37 @@ function node(tag,parent,text,cls){
  if(cls)el.className=cls;
  parent.append(el);return el;
 }
+function publicationVenue(p){
+ return venues[p.venue]+(p.workshop?" ("+p.workshop+")":"");
+}
 function showPapers(container,list){
  container.replaceChildren();
  if(!list.length)node("p",container,"No papers found. Try a different author, title or year.");
  for(const p of list){
+  const venue=publicationVenue(p);
   const url=p.url||"https://arxiv.org/abs/"+p.arxiv;
   const article=node("article",container,"","paper");
   const badge=node("div",article,"","venue");
   node("span",badge,p.venue);node("time",badge,p.year);
   const body=node("div",article);
+  if(p.forthcoming)node("div",body,"Forthcoming","paperStatus");
   node("a",node("h3",body),p.title).href=url;
   const authors=node("p",body,"","authors");
   const names=p.authors.split(" and ");
   names.forEach((name,i)=>{
    if(i)authors.append(i===names.length-1?" and ":", ");
    if(name==="Anjan Dutta")node("strong",authors,name);else authors.append(name);
+   if(p.stars?.includes(i))node("sup",authors,"*");
   });
-  node("p",body,venues[p.venue]+", "+p.year,"source");
+  const when=[p.month,p.year].filter(Boolean).join(" ");
+  node("p",body,[venue,p.location,when].filter(Boolean).join(" · "),"source");
+  if(p.details && container.id==="matches")node("p",body,p.details,"paperDetails");
   const actions=node("div",body,"","actions");
   const toggle=node("button",actions,"BibTeX");
   toggle.setAttribute("aria-expanded","false");
   if(p.arxiv)node("a",actions,"PDF").href="https://arxiv.org/pdf/"+p.arxiv;
-  else node("a",actions,"DOI").href=url;
+  if(url.startsWith("https://doi.org/"))node("a",actions,"DOI").href=url;
+  if(url.startsWith("https://openreview.net/"))node("a",actions,"OpenReview").href=url;
   if(p.code)node("a",actions,"Code").href=p.code;
   if(p.project)node("a",actions,"Project").href=p.project;
   const panel=node("div",body,"","bib");
@@ -231,7 +519,10 @@ function showPapers(container,list){
   const bib=["@"+(p.journal?"article":"inproceedings")+"{"+p.key+",",
    "  title = {{"+p.title.replaceAll("&","\\&")+"}},",
    "  author = {"+p.authors.replace("Silpa Vadakkeeveetil Sreelatha","Vadakkeeveetil Sreelatha, Silpa")+"},",
-   "  "+(p.journal?"journal":"booktitle")+" = {"+venues[p.venue]+"},",
+   "  "+(p.journal?"journal":"booktitle")+" = {"+venue+"},",
+   ...(p.location?["  address = {"+p.location+"},"]:[]),
+   ...(p.month?["  month = {"+p.month+"},"]:[]),
+   ...(p.forthcoming?["  note = {Forthcoming},"]:[]),
    "  year = {"+p.year+"},","  url = {"+url+"}","}"].join("\n");
   const pre=node("pre",panel,bib);
   const copy=node("button",panel,"Copy BibTeX","copy");
@@ -244,9 +535,15 @@ function showPapers(container,list){
  }
 }
 showPapers(byId("recent"),papers.slice(0,3));
+function searchable(text){
+ return text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+}
 function filterPapers(){
- const terms=byId("search").value.toLowerCase().trim().split(/\s+/);
- showPapers(byId("matches"),papers.filter(p=>terms.every(t=>[p.title,p.authors,p.year,p.venue,venues[p.venue]].join(" ").toLowerCase().includes(t))));
+ const terms=searchable(byId("search").value).trim().split(/\s+/);
+ showPapers(byId("matches"),papers.filter(p=>{
+  const record=searchable([p.title,p.authors,p.year,p.venue,publicationVenue(p),p.location,p.details].join(" "));
+  return terms.every(t=>record.includes(t));
+ }));
 }
 byId("search").oninput=filterPapers;
 filterPapers();
