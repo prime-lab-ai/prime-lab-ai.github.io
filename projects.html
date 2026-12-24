@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Projects · PRIME Lab</title>
-  <meta name="description" content="Explore PRIME Lab research projects and opportunities for collaboration.">
+  <meta name="description" content="Explore funded research projects, UKRI AIRR compute allocations and NVIDIA hardware awards involving Dr Anjan Dutta and collaborators.">
   <link rel="stylesheet" href="assets/style.css">
   <script src="assets/script.js" defer></script>
 </head>
@@ -24,10 +24,27 @@
 <main class="wrap">
   <noscript>Enable JavaScript to display the lab’s research data.</noscript>
   <div id="messages" role="status"></div>
-  <section id="projects" class="copyblock">
-    <h1>Projects</h1>
-    <div id="projectList"></div>
-    <div id="collaborations"></div>
+  <section id="projects" aria-labelledby="pageTitle">
+    <div class="projectTop">
+      <h1 id="pageTitle">Projects</h1>
+      <div class="projectLinks">
+        <a href="#funded">Funded research</a>
+        <a href="#compute">Compute awards</a>
+      </div>
+    </div>
+    <section id="funded" class="awardSection" aria-labelledby="fundedTitle">
+      <h2 id="fundedTitle">Funded Research Projects</h2>
+      <p class="awardIntro">Amounts show the full value of each award. Roles refer to Dr Anjan Dutta.</p>
+      <div id="fundedList" class="awardList"></div>
+    </section>
+    <section id="compute" class="awardSection" aria-labelledby="computeTitle">
+      <h2 id="computeTitle">Research Compute Awards</h2>
+      <p class="awardIntro" id="computeIntro"></p>
+      <div id="computeList" class="awardList"></div>
+      <p class="hardwareInfo" id="hardwareInfo"></p>
+      <div id="hardwareList" class="awardList"></div>
+    </section>
+    <div id="collaborations" class="projectContact"></div>
   </section>
 </main>
 <footer><div class="wrap"><span>PRIME Lab · University of Surrey</span><span><a href="mailto:anjan.dutta@surrey.ac.uk">Contact</a><a href="https://github.com/prime-lab-ai">GitHub</a></span></div></footer>

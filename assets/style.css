@@ -153,3 +153,64 @@ label.pickRow:has(input:checked),label.pickRow:hover{background:var(--soft)}
 .localLoad input{display:block;width:100%;margin-top:8px}
 #join{scroll-margin-top:12px}
 #pubHeading{scroll-margin-top:18px}
+
+/* Projects */
+.projectTop {
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:12px 24px;
+  flex-wrap:wrap;
+  margin-bottom:30px;
+}
+.projectTop h1 {margin:0}
+.projectLinks {display:flex;flex-wrap:wrap;gap:5px 22px;font-size:.94rem}
+.projectLinks a::after {content:" ↓";font-size:.92em}
+.awardSection {scroll-margin-top:20px}
+.awardSection + .awardSection {margin-top:44px}
+.awardSection h2 {margin:0 0 7px;font-size:clamp(1.42rem,2.3vw,1.74rem);font-weight:550}
+.awardIntro,.hardwareInfo {color:var(--muted);font-size:.96rem;margin:0 0 16px}
+.hardwareInfo {margin-top:30px}
+.awardList {border-bottom:1px solid var(--line)}
+.award {border-top:1px solid var(--line)}
+.award summary {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 195px 18px;
+  align-items:start;
+  gap:18px;
+  padding:18px 4px 18px 0;
+  cursor:pointer;
+  list-style:none;
+}
+.award summary::-webkit-details-marker {display:none}
+.award summary::after {
+  content:"";
+  width:8px;
+  height:8px;
+  border:solid var(--accent);
+  border-width:0 1.6px 1.6px 0;
+  transform:rotate(45deg);
+  justify-self:center;
+  margin-top:6px;
+}
+.award details[open] summary::after {transform:rotate(225deg);margin-top:11px}
+.awardTitle {display:block;color:var(--ink);font-weight:550;line-height:1.42;overflow-wrap:anywhere}
+.awardTitle strong,.award summary:hover .awardTitle {color:var(--accent)}
+.awardMeta,.awardValue {font-size:.91rem;color:var(--muted);line-height:1.45}
+.awardMeta {display:flex;flex-wrap:wrap;gap:3px 0;margin-top:5px}
+.awardMeta span + span {border-left:1px solid var(--line);padding-left:12px;margin-left:12px}
+.awardValue {display:grid;gap:5px;text-align:right;font-variant-numeric:tabular-nums}
+.awardValue strong {font-size:1.02rem;color:var(--accent);font-weight:600}
+.awardDescription {margin:-5px 0 18px;max-width:78ch;font-size:.96rem}
+.awardDescription p {margin:0 0 4px}
+.projectContact {margin-top:35px;font-size:.96rem}
+@media(max-width:730px) {
+  .projectTop {margin-bottom:26px}
+  .award summary {grid-template-columns:minmax(0,1fr) 16px;gap:8px;padding:16px 2px 16px 0}
+  .award summary::after {grid-column:2;grid-row:1}
+  .awardMeta {display:grid}
+  .awardMeta span + span {border:none;padding:0;margin:0}
+  .awardValue {text-align:left;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px}
+  .awardValue strong {font-size:.96rem}
+  .awardSection + .awardSection {margin-top:32px}
+}

@@ -116,20 +116,66 @@ function teamSection(data) {
   para.append(after || "");
   if (location.hash === "#join") target.scrollIntoView();
 }
-function projectSection({projects,contact}) {
-  const list = byId("projectList"), info = byId("collaborations");
-  list.replaceChildren();
-  info.replaceChildren();
-  for (const project of projects) {
-    const heading = node("h2",list);
-    if (project.url) link(heading,project.title,project.url);
-    else heading.textContent = project.title;
-    node("p",list,project.description);
+// Award details and the order of the entries are managed in data/projects.json.
+function projectSection({funded, airr, hardware, equipment, contact}) {
+  const number = value => value.toLocaleString("en-GB");
+  const roles = {"PI":"Principal investigator", "Co-I":"Co-investigator"};
+  const hours = airr.reduce((total,item) => total + item.gpuHours, 0);
+  const devices = new Intl.ListFormat("en-GB").format(
+    equipment.map(({count,model}) => number(count)+" "+model+(count===1?" GPU":" GPUs"))
+  );
+  byId("computeIntro").textContent = "UKRI’s AI Research Resource (AIRR) awarded "+number(hours)+
+    " NVIDIA H200 GPU hours across "+airr.length+" projects led by Dr Anjan Dutta.";
+  byId("hardwareInfo").textContent = "NVIDIA supplied "+devices+" across the following hardware grants.";
+
+  function awardRows(id,items) {
+    const list = byId(id);
+    list.replaceChildren();
+    for (const item of items) {
+      const row = node("article",list,"","award");
+      const detail = node("details",row);
+      const summary = node("summary",detail);
+      const body = node("span",summary,"","awardBody");
+      const heading = node("span",body,"","awardTitle");
+      if (item.code) {
+        node("strong",heading,item.code);
+        heading.append(" – ");
+      }
+      heading.append(item.title);
+      const meta = node("span",body,"","awardMeta");
+      node("span",meta,item.funder);
+      if (item.role) node("span",meta,roles[item.role] || item.role);
+      const value = node("span",summary,"","awardValue");
+      if (item.amount != null) {
+        const money = item.amount.toLocaleString("en-GB",{
+          style:"currency",currency:item.currency,maximumFractionDigits:0
+        });
+        node("strong",value,money);
+      } else if (item.gpuHours != null) {
+        node("strong",value,number(item.gpuHours)+" GPU hours");
+      } else {
+        node("strong",value,"Hardware grant");
+      }
+      const date = item.period ? [item.periodLabel,item.period].filter(Boolean).join(" ") :
+        (item.gpuHours != null ? "Dates to be confirmed" : "");
+      if (date) node("span",value,date);
+      const more = node("div",detail,"","awardDescription");
+      node("p",more,item.description);
+      if (item.lead) node("p",more,"Led by "+item.lead+".");
+      if (item.url) link(more,item.linkText || "Project website",item.url);
+    }
   }
-  node("h2",info,contact.title);
+  awardRows("fundedList",funded);
+  awardRows("computeList",airr);
+  awardRows("hardwareList",hardware);
+  const info = byId("collaborations");
+  info.replaceChildren();
   const para = node("p",info,contact.text);
   link(para,contact.name,"mailto:"+contact.email);
   para.append(".");
+  if (location.hash==="#compute" || location.hash==="#funded") {
+    byId(location.hash.slice(1)).scrollIntoView();
+  }
 }
 
 // Both pages read the same catalogue. Selection order is independent of paper order.

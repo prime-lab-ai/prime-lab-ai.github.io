@@ -1,12 +1,159 @@
 {
-  "projects": [
+  "funded": [
     {
-      "title": "ANIMATE",
-      "description": "How can changes in livestock behaviour help us identify signs of ill health? ANIMATE brings machine learning and veterinary science together to study animal behaviour and diseases that can spread between animals and people."
+      "title": "Monitoring Chicken Vocalisations and Behaviour for Improved Health and Productivity",
+      "funder": "vHive / Zoetis",
+      "role": "Co-I",
+      "period": "2026",
+      "amount": 100000,
+      "currency": "GBP",
+      "description": "The team studies how changes in a flock’s calls and activity could help farmers recognise early signs of illness.",
+      "lead": "Dr Oluwole Oni",
+      "url": "https://www.surrey.ac.uk/people/oluwole-o-oni",
+      "linkText": "Lead investigator’s profile"
     },
     {
-      "title": "BIOVISTA",
-      "description": "BIOVISTA investigates how computer vision can help researchers monitor biodiversity. We are interested in recognising species that differ only in subtle visual details and learning from the few examples available for rare species."
+      "title": "Developing AI Models for Animal Behaviour Analysis",
+      "funder": "University of Surrey / The Pirbright Institute",
+      "role": "PI",
+      "period": "2023–2024",
+      "amount": 15000,
+      "currency": "GBP",
+      "description": "The project explored how computer vision can help researchers identify animal behaviours in long video recordings."
+    },
+    {
+      "title": "Towards a Global Risk Map of African Swine Fever",
+      "funder": "University of Surrey / The Pirbright Institute",
+      "role": "Co-I",
+      "period": "2023",
+      "amount": 15000,
+      "currency": "GBP",
+      "description": "The collaboration investigated how to map geographical differences in the risk of African swine fever.",
+      "periodLabel": "Awarded"
+    },
+    {
+      "title": "Low-Shot Representation Learning",
+      "funder": "The Alan Turing Institute / Dstl",
+      "role": "PI",
+      "period": "2021",
+      "amount": 100000,
+      "currency": "GBP",
+      "description": "LOREN explored how a model can recognise new categories by drawing on familiar ones when only a few labelled examples are available.",
+      "code": "LOREN"
+    },
+    {
+      "title": "Structured Deep Multimodal Embedding",
+      "funder": "Spanish Government / MINECO",
+      "role": "Co-I",
+      "period": "2019–2021",
+      "amount": 27600,
+      "currency": "EUR",
+      "description": "SDME explored how models can match related information across different media, such as a photograph and its written description.",
+      "code": "SDME",
+      "lead": "Dr Luis Herranz"
+    },
+    {
+      "title": "Marie Skłodowska-Curie COFUND Postdoctoral Fellowship",
+      "funder": "European Union / Horizon 2020",
+      "role": "PI",
+      "period": "2017–2020",
+      "amount": 171300,
+      "currency": "EUR",
+      "description": "Dr Anjan Dutta held this fellowship at the Computer Vision Center in Barcelona from April 2017 to July 2019. The dates shown for the award cover the full funding period.",
+      "code": "P-SPHERE",
+      "periodLabel": "Award period"
+    }
+  ],
+  "airr": [
+    {
+      "code": "MatchVD",
+      "title": "Feature Matching for Temporally Consistent and Artifact-Resilient Video Diffusion",
+      "funder": "UKRI AIRR",
+      "role": "PI",
+      "period": null,
+      "gpuHours": 10000,
+      "description": "MatchVD studies how matching visual features between frames can reduce flicker and preserve details as objects move."
+    },
+    {
+      "code": "SciVid",
+      "title": "Constrained Video Diffusion Models for Verifiable Scientific Content Generation",
+      "funder": "UKRI AIRR",
+      "role": "PI",
+      "period": "2026",
+      "gpuHours": 10000,
+      "description": "SciVid investigates how to constrain video generation so that the events shown can be checked against scientific principles."
+    },
+    {
+      "code": "OmniCount AI",
+      "title": "Unified Visual Intelligence for Exact Counting and Creation",
+      "funder": "UKRI AIRR",
+      "role": "PI",
+      "period": "2026",
+      "gpuHours": 10000,
+      "description": "Can a model that counts objects in a scene also generate a new image with precisely the number of objects requested?"
+    },
+    {
+      "code": "TrustDiff",
+      "title": "Trustworthy and Reliable Understanding of Semantic Trajectories in Diffusion Models",
+      "funder": "UKRI AIRR",
+      "role": "PI",
+      "period": "2026",
+      "gpuHours": 120000,
+      "description": "TrustDiff traces when objects and their attributes emerge as a diffusion model turns noise into an image."
+    },
+    {
+      "code": "RAIGen",
+      "title": "Rare Attribute Identification in Text-to-Image Generative Models",
+      "funder": "UKRI AIRR",
+      "role": "PI",
+      "period": "2025–2026",
+      "gpuHours": 10000,
+      "description": "RAIGen identifies visual attributes that a model has learnt but rarely generates, without requiring researchers to specify those attributes in advance.",
+      "url": "https://vssilpa.github.io/RAIGen_webpage/",
+      "linkText": "RAIGen project page"
+    },
+    {
+      "code": "VisAct",
+      "title": "Vision-Language Guided Action-Controlled Video Generation",
+      "funder": "UKRI AIRR",
+      "role": "PI",
+      "period": "2025–2026",
+      "gpuHours": 10000,
+      "description": "VisAct uses language and visual cues to guide the action in a generated video, such as picking up a cup or putting it down."
+    }
+  ],
+  "hardware": [
+    {
+      "code": "SigNet",
+      "title": "Writer-Independent Offline Signature Verification",
+      "funder": "NVIDIA",
+      "role": null,
+      "period": null,
+      "description": "SigNet studies how to distinguish genuine signatures from forgeries for writers unseen during training."
+    },
+    {
+      "title": "Zero-Shot Sketch-Based Image Retrieval",
+      "funder": "NVIDIA",
+      "role": null,
+      "period": null,
+      "description": "This work explores how a sketch can retrieve photographs of objects from categories unseen during training."
+    },
+    {
+      "title": "Fine-Grained Image Retrieval",
+      "funder": "NVIDIA",
+      "role": null,
+      "period": null,
+      "description": "This project investigates how subtle visual details help a model retrieve the closest match among similar images."
+    }
+  ],
+  "equipment": [
+    {
+      "model": "TITAN Xp",
+      "count": 2
+    },
+    {
+      "model": "TITAN V",
+      "count": 1
     }
   ],
   "contact": {
